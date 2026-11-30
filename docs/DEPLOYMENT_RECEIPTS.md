@@ -11,6 +11,36 @@ RST1986/tellinex-website@<sha> -> attributable Cloudflare Pages deployment -> te
 
 ---
 
+## 2026-11-30 — `f66bcc0` — WEBSITE REDESIGN (PR #68)
+
+| | |
+|---|---|
+| Repository | `RST1986/tellinex-website` |
+| Branch | `main` |
+| Commit SHA | `f66bcc09ebcb450acf545238574dd6180c9a9e46` |
+| Pages project | `tellinex-website` |
+| Deployment alias | `https://f0636a15.tellinex-website.pages.dev` |
+| Mechanism | `.github/workflows/deploy-production.yml`, run `46330682168` (push to `main`) |
+| Authorisation | explicit founder GO ("Merge it", 2026-11-30 00:44 UTC) |
+
+### Verification (2026-11-30, from outside Cloudflare)
+
+```
+/ /services /about /register /availability /status /contact /reviews /privacy /terms  -> 200, per-route <title>
+/nao-existe -> 404 (dist/404.html)          /privacy.html -> 308 /privacy
+live assets: index-D04UKwXm.js · index-D4NVR3HY.css
+Website CI + UI Registry Boundary on f66bcc0: success
+Turnstile api.js loads and renders on /register (cf-turnstile-response present)
+```
+
+### Open after deploy
+
+- `/reviews` still shows "Reviews are temporarily unavailable" — pre-existing; the
+  `v_public_customer_reviews` read path needs checking in Supabase.
+- End-to-end form submission not exercised by this receipt (would write production data).
+
+---
+
 ## 2026-09-07 — `8312dbf` — RECOVERY DEPLOYMENT
 
 | | |

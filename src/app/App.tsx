@@ -8,6 +8,8 @@ import Availability from "./pages/Availability";
 import Status from "./pages/Status";
 import Contact from "./pages/Contact";
 import Reviews from "./pages/Reviews";
+import BuildLog from "./pages/BuildLog";
+import { BUILD_LEDGER } from "./content/commercialFacts";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
@@ -24,6 +26,7 @@ export default function App() {
         <Route path="status" element={<Status />} />
         <Route path="contact" element={<Contact />} />
         <Route path="reviews" element={<Reviews />} />
+        {BUILD_LEDGER.public && <Route path="build" element={<BuildLog />} />}
         <Route path="privacy" element={<Privacy />} />
         <Route path="terms" element={<Terms />} />
         <Route path="*" element={<NotFound />} />

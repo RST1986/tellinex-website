@@ -31,6 +31,18 @@ export const COMMERCIAL_LIVE = false;
 export const PUBLIC_LAUNCH_DATE: string | null = null;
 export const FIRST_CLAIM_REQUIRES_INDEPENDENT_EVIDENCE = true;
 export const LEGAL_REVIEW_REQUIRED = true;
+
+/**
+ * Public build log (/build). Aggregate, founder-approved construction figures only: no locations,
+ * corridors or dates of future work. Switch `public` to true only after the first approved
+ * snapshot exists in v_public_build_ledger (see docs/build-ledger/README.md).
+ */
+export const BUILD_LEDGER: CommercialFact<boolean> = {
+  value: false,
+  class: "PLANNED",
+  public: false,
+  note: "Hidden until construction starts and the first snapshot is approved. A ledger at zero is not published.",
+};
 export const REVIEWS_MODE = "PRE_LAUNCH" as const;
 export const PRICING_GOVERNANCE = "DRAFT_PRICE_NOT_CONTRACTUAL" as const;
 export const SLA_GOVERNANCE = "UNAPPROVED_NOT_PUBLIC_COMMITMENT" as const;

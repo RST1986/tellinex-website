@@ -11,6 +11,40 @@ RST1986/tellinex-website@<sha> -> attributable Cloudflare Pages deployment -> te
 
 ---
 
+## 2026-11-30 — `78a0c8a` — ASSISTANT GATE, REGISTRATION, HIDDEN BUILD LOG, DARK LLI (PR #75)
+
+| | |
+|---|---|
+| Repository | `RST1986/tellinex-website` |
+| Branch | `main` |
+| Commit SHA | `78a0c8a04215e55346764225a6b91cdc5231185c` |
+| Pages project | `tellinex-website` |
+| Deployment alias | `https://13472e68.tellinex-website.pages.dev` |
+| Mechanism | `.github/workflows/deploy-production.yml`, run `46342686606` (push to `main`) |
+| Authorisation | explicit founder GO ("go merge", 2026-11-30 02:43 UTC) |
+
+### Verification (2026-11-30, from outside Cloudflare)
+
+```
+/ 200 · /register 200 (30-second form, WhatsApp opt-in present) · /build 404 (hidden by design)
+/api/ai-chat-status -> {"available":false}; widget not rendered
+/brand/tellinex-lli-on-dark@3x.webp 200 · /favicon-32.png 200 · /apple-touch-icon.png 200
+live assets: index-Cfb9nOQr.js · index-DoQ-NVkL.css
+Website CI + UI Registry Boundary on 78a0c8a: success
+```
+
+### Rollback
+
+Previous production source: `3b196ed`. Revert `78a0c8a` on `main`.
+
+### Open after deploy
+
+- Production Supabase `egztpclpcnizcdtfugsv` INACTIVE; restore refused: organisation has unpaid invoices.
+  All public forms and `/reviews` fail until it is restored.
+- Assistant hidden until `ANTHROPIC_API_KEY` and `TURNSTILE_SECRET_KEY` are set in Pages.
+
+---
+
 ## 2026-11-30 — `4fe7330` — OFFICIAL LLI WORDMARK (PR #73)
 
 | | |

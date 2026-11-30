@@ -11,6 +11,39 @@ RST1986/tellinex-website@<sha> -> attributable Cloudflare Pages deployment -> te
 
 ---
 
+## 2026-11-30 — `4fe7330` — OFFICIAL LLI WORDMARK (PR #73)
+
+| | |
+|---|---|
+| Repository | `RST1986/tellinex-website` |
+| Branch | `main` |
+| Commit SHA | `4fe733051ec5b25195b07c2313332eaaa0cb20b9` |
+| Pages project | `tellinex-website` |
+| Deployment alias | `https://a37e7088.tellinex-website.pages.dev` |
+| Mechanism | `.github/workflows/deploy-production.yml`, run `46339127332` (push to `main`) |
+| Authorisation | explicit founder GO ("Go", 2026-11-30 02:09 UTC) |
+
+### Verification (2026-11-30, from outside Cloudflare)
+
+```
+/ -> 200; header and footer reference tellinex-lli@2x/@3x (webp + png)
+/brand/tellinex-lli@3x.webp 200 image/webp · /og-tellinex.png 200 image/png
+/brand/tellinex-logo-ink.svg -> 404 (old logo removed)
+live assets: index-Dzz9KwOD.js · index-DdbwSNvK.css
+Website CI + UI Registry Boundary on 4fe7330: success
+```
+
+### Rollback
+
+Previous production source: `7ac75df` (same bundle as `017b089`). Revert `4fe7330` on `main`.
+
+### Open after deploy
+
+- `Favicon.svg` still uses a square lime dot; the wordmark uses a round dot. Founder decision.
+- No approved dark-background LLI variant; footer is light until one exists.
+
+---
+
 ## 2026-11-30 — `017b089` — IMPECCABLE PASS + SCROLL STORIES (PR #71)
 
 | | |

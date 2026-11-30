@@ -33,6 +33,16 @@ export const FIRST_CLAIM_REQUIRES_INDEPENDENT_EVIDENCE = true;
 export const LEGAL_REVIEW_REQUIRED = true;
 
 /**
+ * What tellinex.com serves.
+ * - "landing": one page plus short legal pages. No forms, no personal data collected, no assistant.
+ *   Used while Tellinex is not yet registered (company or Information Commissioner): the Data
+ *   Protection Act, 2020 s.15 prohibits processing personal data before controller registration.
+ * - "full": the complete site (services, forms, reviews, status). Switch when construction starts,
+ *   the company and its data-controller registration exist, and legal pages are signed off.
+ */
+export const SITE_MODE: "landing" | "full" = "landing";
+
+/**
  * Public build log (/build). Aggregate, founder-approved construction figures only: no locations,
  * corridors or dates of future work. Switch `public` to true only after the first approved
  * snapshot exists in v_public_build_ledger (see docs/build-ledger/README.md).

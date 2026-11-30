@@ -156,5 +156,5 @@ jobs:
           [ "$live_sha" = "$BUNDLE_SHA256" ] || { echo "::error::Live bundle does not match this build"; exit 1; }
           grep -q 'Data Protection Act' /tmp/live.js || { echo "::error::DPA disclosure missing live"; exit 1; }
           grep -q 'will be sent through the address supplied' /tmp/live.js && { echo "::error::Unproven email promise is live"; exit 1; }
-          curl -sf https://tellinex.com/sitemap.xml | grep -q '/availability' || { echo "::error::sitemap missing /availability"; exit 1; }
+          curl -sf https://tellinex.com/sitemap.xml | grep -q '/privacy' || { echo "::error::sitemap missing /privacy"; exit 1; }
           echo "PRODUCTION_SHA=$GITHUB_SHA BUNDLE_SHA256=$BUNDLE_SHA256 verified live"

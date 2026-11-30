@@ -1,3 +1,4 @@
+# full-site preview: not for search engines
 User-agent: *
-Allow: /
+Disallow: /
 Sitemap: https://tellinex.com/sitemap.xml

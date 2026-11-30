@@ -47,6 +47,16 @@ export const SITE_MODE: "landing" | "full" = "landing";
  * "2027-03-01T09:00:00-05:00" (Jamaica). null = not yet decided: the clock shows
  * "date to be announced" and never invents a date. Founder decision only.
  */
+/** Where the programme is now, shown on the landing-page tracker. Founder decision only. */
+export const BUILD_PHASES = ["design", "permits", "build", "light"] as const;
+export type BuildPhase = (typeof BUILD_PHASES)[number];
+export const CURRENT_PHASE: CommercialFact<BuildPhase> = {
+  value: "design",
+  class: "CURRENT_VERIFIED",
+  public: true,
+  note: "Founder statement 2026-11-30: network in design; website opens when construction starts.",
+};
+
 export const CONSTRUCTION_START: CommercialFact<string | null> = {
   value: null,
   class: "PLANNED",

@@ -118,7 +118,6 @@ export default function Contact() {
 
   return (
     <FormPage
-      eyebrow="Contact"
       title="Talk to Tellinex."
       lead="Homes, businesses, enterprise, wholesale, government or partnerships. Tell us what you need and where."
       points={[
@@ -151,7 +150,7 @@ export default function Contact() {
       }
     >
       {submitted ? (
-        <FormSuccess eyebrow="REQUEST RECEIVED" title="Thanks. We have your enquiry.">
+        <FormSuccess status="REQUEST RECEIVED" title="Thanks. We have your enquiry.">
           The gateway confirmed your enquiry. This is not a service activation and not a contract. We aim to reply
           within one working day.
         </FormSuccess>

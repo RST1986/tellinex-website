@@ -214,7 +214,7 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-p { text-wrap: pretty; }
+p, li, dd { text-wrap: pretty; }
 
 .tnum { font-variant-numeric: tabular-nums; }
 
@@ -226,8 +226,12 @@ p { text-wrap: pretty; }
 
 ::selection { background: var(--tlx-lime); color: var(--tlx-ink); }
 
+html { scrollbar-color: #b9b19e var(--tlx-paper); accent-color: var(--tlx-ink); }
+input, textarea { caret-color: var(--tlx-teal-text); }
+a { text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+
 input::placeholder,
-textarea::placeholder { color: #8a948f; opacity: 1; }
+textarea::placeholder { color: #646f69; opacity: 1; }
 
 .skip-link {
   position: absolute;

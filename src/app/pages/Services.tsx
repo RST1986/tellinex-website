@@ -80,7 +80,6 @@ export default function Services() {
   return (
     <>
       <PageHeader
-        eyebrow="Planned services"
         title="What we plan to offer."
         lead={`${NETWORK_DESIGN_PRINCIPLE.value} None of these services is live yet, and no price on this page is an offer.`}
       />
@@ -90,7 +89,7 @@ export default function Services() {
           {TIERS.map((tier) => (
             <article
               key={tier.name}
-              className="reveal-safe flex flex-col rounded-[var(--tlx-radius-lg)] bg-[var(--tlx-white)] p-7 shadow-[var(--tlx-shadow-card)] sm:p-9"
+              className="flex flex-col rounded-[var(--tlx-radius-lg)] bg-[var(--tlx-white)] p-7 shadow-[var(--tlx-shadow-card)] sm:p-9"
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[var(--tlx-lime-soft)]">

@@ -73,7 +73,6 @@ export default function Status() {
 
   return (
     <FormPage
-      eyebrow="Status updates"
       title="Get network status updates by email."
       lead="Ask to be told about future service status: planned works, degraded service and outages, filtered by parish."
       points={[
@@ -83,7 +82,7 @@ export default function Status() {
       ]}
     >
       {submitted ? (
-        <FormSuccess eyebrow="Request recorded" title="Thanks. Your request is recorded.">
+        <FormSuccess status="REQUEST RECORDED" title="Thanks. Your request is recorded.">
           Your notification request was recorded. Email notifications are not live yet, so no confirmation message is
           sent at this stage. To remove your address, email info@tellinex.com.
         </FormSuccess>

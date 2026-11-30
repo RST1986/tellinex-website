@@ -140,7 +140,6 @@ export default function Register() {
 
   return (
     <FormPage
-      eyebrow="Register interest"
       title="Help us plan where to build."
       lead="Tell us where you are and what you need. Registrations show us where demand is, and that shapes the build plan."
       points={[
@@ -227,7 +226,7 @@ export default function Register() {
           </form>
         </FormCard>
       ) : (
-        <FormSuccess eyebrow="REQUEST RECEIVED" title="Thank you. You're registered.">
+        <FormSuccess status="REQUEST RECEIVED" title="Thank you. You're registered.">
           Your interest registration was received. It is not a service activation and not a contract. We will contact
           you if and when service is offered in your area.
         </FormSuccess>

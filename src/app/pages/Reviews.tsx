@@ -141,7 +141,6 @@ export default function Reviews() {
   return (
     <div data-reviews-mode={REVIEWS_MODE}>
       <PageHeader
-        eyebrow="Early feedback"
         title="What people tell us while we build."
         lead="Tellinex is pre-launch, so this is moderated early feedback, not customer reviews of a live service. We never write or invent feedback."
       >
@@ -164,7 +163,7 @@ export default function Reviews() {
       <Container className="max-w-[880px] py-14">
         {submitted && (
           <div className="mb-8">
-            <FormSuccess eyebrow="Request received" title="Thanks for your feedback.">
+            <FormSuccess status="REQUEST RECEIVED" title="Thanks for your feedback.">
               It was submitted for moderation and is not published yet.
             </FormSuccess>
           </div>

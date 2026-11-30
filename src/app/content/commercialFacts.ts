@@ -83,10 +83,17 @@ export const NATIONAL_EXPANSION: CommercialFact<string> = {
 };
 
 export const PILOT_CORRIDOR: CommercialFact<string> = {
-  value: "New Kingston is the intended first build corridor.",
+  value: "The first build corridor will be announced before construction starts.",
   class: "PLANNED",
   public: true,
-  note: "Pilot intent. Not a live homes-passed figure.",
+  note: "Public wording only. The named corridor is competitive information (founder decision, 2026-11-30): see PILOT_CORRIDOR_INTERNAL.",
+};
+
+export const PILOT_CORRIDOR_INTERNAL: CommercialFact<string> = {
+  value: "New Kingston",
+  class: "PLANNED",
+  public: false,
+  note: "Intended first build corridor. Not for the public website until the founders announce it (competitors could pre-empt the area).",
 };
 
 export const HOMES_PASSED_425K: CommercialFact<string> = {

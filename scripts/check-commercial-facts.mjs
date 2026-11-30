@@ -61,6 +61,7 @@ const forbidden = [
   { re: /live nationwide/i, why: "live nationwide claim" },
   { re: /new Date\("2026-12-31/, why: "fabricated countdown" },
   { re: /Launching April 2026/, why: "unapproved launch date" },
+  { re: /New Kingston/i, why: "named pilot corridor is not public (competitive, founder decision 2026-11-30)" },
 ];
 
 for (const file of publicFiles) {

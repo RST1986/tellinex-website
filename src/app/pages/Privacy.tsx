@@ -4,7 +4,6 @@ import { COMPANY, LEGAL_REVIEW_REQUIRED } from "../content/commercialFacts";
 export default function Privacy() {
   return (
     <LegalPage
-      eyebrow="Privacy notice"
       title="How we handle your details."
       lead="What we collect on this website, why, who processes it, and the rights you have under the Jamaican Data Protection Act, 2020."
       draft={LEGAL_REVIEW_REQUIRED}

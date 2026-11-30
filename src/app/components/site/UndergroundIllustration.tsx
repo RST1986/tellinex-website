@@ -6,7 +6,7 @@ export default function UndergroundIllustration({ className }: { className?: str
   const fibrePath = "M96 236 V312 H522 M384 312 V250 M500 312 V258";
   return (
     <svg
-      viewBox="0 0 600 440"
+      viewBox="0 40 600 390"
       className={className}
       role="img"
       aria-labelledby="ug-title ug-desc"
@@ -102,9 +102,6 @@ export default function UndergroundIllustration({ className }: { className?: str
         <path d="M384 286 L420 286" stroke="#0b1f2a" strokeWidth="1.5" />
         <text x="428" y="290">Home drop</text>
 
-        <text x="24" y="412" fontSize="12" fontWeight="600" fill="#56636b">
-          Design principle · not a drawing of a built asset
-        </text>
       </g>
     </svg>
   );

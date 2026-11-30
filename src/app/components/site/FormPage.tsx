@@ -1,18 +1,16 @@
 import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import LegalNoticeLinks from "../LegalNoticeLinks";
-import { Container, Eyebrow } from "./ui";
+import { Container } from "./ui";
 
 /** Two-column form page: what this is (and is not) on the left, the form on the right. */
 export default function FormPage({
-  eyebrow,
   title,
   lead,
   points,
   aside,
   children,
 }: {
-  eyebrow: string;
   title: string;
   lead: ReactNode;
   points: string[];
@@ -22,8 +20,7 @@ export default function FormPage({
   return (
     <Container className="grid gap-10 pb-20 pt-12 sm:pt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:pb-28">
       <div className="lg:sticky lg:top-[104px] lg:self-start">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mb-0 mt-4 text-[clamp(2.1rem,4.6vw,3.25rem)] font-extrabold leading-[1.04] tracking-[-0.035em]">{title}</h1>
+        <h1 className="m-0 text-[clamp(2.1rem,4.6vw,3.25rem)] font-extrabold leading-[1.04] tracking-[-0.035em]">{title}</h1>
         <p className="mb-0 mt-5 max-w-[460px] text-[1.08rem] leading-relaxed text-[var(--tlx-ink-muted)]">{lead}</p>
         <ul className="mb-0 mt-8 space-y-3 p-0">
           {points.map((point) => (

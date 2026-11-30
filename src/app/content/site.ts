@@ -27,7 +27,7 @@ export const ROUTES: RouteMeta[] = [
     path: "/about",
     title: "About Tellinex — the team building it",
     description:
-      "Tellinex Limited is a Jamaican company building underground-first fibre and digital infrastructure, starting with a New Kingston pilot corridor.",
+      "Tellinex Limited is a Jamaican company building underground-first fibre and digital infrastructure in Jamaica.",
   },
   {
     path: "/register",
@@ -89,7 +89,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Where will you build first?",
-    a: "New Kingston is the intended first build corridor. Expansion across Jamaica is a planned programme. Registering your address tells us where demand is, which shapes what we build next.",
+    a: "We will announce the first build corridor before construction starts. Expansion across Jamaica is a planned programme. Registering your address tells us where demand is, which shapes what we build next.",
   },
   {
     q: "How much will it cost?",

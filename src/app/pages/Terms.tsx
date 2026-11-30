@@ -4,7 +4,6 @@ import { COMPANY, LEGAL_REVIEW_REQUIRED } from "../content/commercialFacts";
 export default function Terms() {
   return (
     <LegalPage
-      eyebrow="Terms of use"
       title="Using this website."
       lead="This website describes a network that is being built. These terms explain what the site is, and what it is not."
       draft={LEGAL_REVIEW_REQUIRED}

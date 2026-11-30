@@ -111,7 +111,6 @@ export default function Availability() {
 
   return (
     <FormPage
-      eyebrow="Future availability"
       title="Is Tellinex coming to your address?"
       lead={`Register a service address and we'll assess demand and tell you if planning reaches your area. ${PILOT_CORRIDOR.value}`}
       points={[
@@ -121,7 +120,7 @@ export default function Availability() {
       ]}
     >
       {submitted ? (
-        <FormSuccess eyebrow="Address registered" title="Thanks. Your address is in our planning review.">
+        <FormSuccess status="ADDRESS REGISTERED" title="Thanks. Your address is in our planning review.">
           We will use the contact details you supplied for relevant availability updates only.
         </FormSuccess>
       ) : (

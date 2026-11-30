@@ -9,48 +9,29 @@ export function Container({ className, children }: { className?: string; childre
   return <div className={cn("mx-auto w-full max-w-[1200px] px-5 sm:px-8", className)}>{children}</div>;
 }
 
-export function Eyebrow({ children, tone = "teal" }: { children: ReactNode; tone?: "teal" | "lime" | "night" }) {
+/** Honest pre-launch state as a plain line with a live dot — not a chip above the headline. */
+export function StatusLine({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
   return (
     <p
       className={cn(
-        "m-0 text-[0.78rem] font-bold uppercase tracking-[0.14em]",
-        tone === "teal" && "text-[var(--tlx-teal-text)]",
-        tone === "lime" && "text-[var(--tlx-lime)]",
-        tone === "night" && "text-[var(--tlx-night-text)]",
+        "m-0 flex items-center gap-2.5 text-[0.95rem] font-medium",
+        tone === "light" ? "text-[var(--tlx-ink-2)]" : "text-[var(--tlx-night-text)]",
       )}
     >
-      {children}
+      <span aria-hidden="true" className="relative flex h-2.5 w-2.5 shrink-0">
+        <span className="status-dot absolute inset-0 rounded-full bg-[var(--tlx-lime)]" />
+        <span className="relative h-2.5 w-2.5 rounded-full bg-[var(--tlx-lime)] shadow-[0_0_0_3px_rgba(163,230,53,0.28)]" />
+      </span>
+      <span>{children}</span>
     </p>
   );
 }
 
-/** Honest pre-launch state, written for people. */
-export function StatusPill({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.82rem] font-semibold",
-        tone === "light"
-          ? "bg-[var(--tlx-white)] text-[var(--tlx-ink)] shadow-[inset_0_0_0_1px_var(--tlx-line)]"
-          : "bg-[var(--tlx-night-2)] text-[var(--tlx-paper)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]",
-      )}
-    >
-      <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
-        <span className="status-dot absolute inset-0 rounded-full bg-[var(--tlx-lime)]" />
-        <span className="relative h-2.5 w-2.5 rounded-full bg-[var(--tlx-lime)] shadow-[0_0_0_2px_rgba(163,230,53,0.25)]" />
-      </span>
-      {children}
-    </span>
-  );
-}
-
 export function PageHeader({
-  eyebrow,
   title,
   lead,
   children,
 }: {
-  eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   children?: ReactNode;
@@ -59,8 +40,7 @@ export function PageHeader({
     <header className="border-b border-[var(--tlx-line)] bg-[var(--tlx-paper)] pb-12 pt-14 sm:pb-16 sm:pt-20">
       <Container>
         <div className="max-w-[760px]">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="mb-0 mt-4 text-[clamp(2.25rem,5.2vw,3.75rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[var(--tlx-ink)]">
+          <h1 className="m-0 text-[clamp(2.25rem,5.2vw,3.75rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[var(--tlx-ink)]">
             {title}
           </h1>
           {lead && (
@@ -116,7 +96,7 @@ export function ButtonLink({
     );
   }
   return (
-    <Link to={to} className={classes}>
+    <Link viewTransition to={to} className={classes}>
       {content}
     </Link>
   );
@@ -272,22 +252,26 @@ export function FormError({ message }: { message: string }) {
 }
 
 export function FormSuccess({
-  eyebrow,
+  status,
   title,
   children,
 }: {
-  eyebrow: string;
+  /** Governed status code, e.g. "REQUEST RECEIVED"; shown in sentence case under the message. */
+  status: string;
   title: string;
   children: ReactNode;
 }) {
+  const statusLabel = status.charAt(0) + status.slice(1).toLowerCase();
   return (
     <div role="status" className="rounded-[var(--tlx-radius-lg)] bg-[var(--tlx-white)] p-8 text-center shadow-[var(--tlx-shadow-card)] sm:p-12">
       <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--tlx-lime-soft)]">
         <CheckCircle2 aria-hidden="true" size={28} className="text-[var(--tlx-ink)]" />
       </span>
-      <p className="m-0 text-[0.78rem] font-bold uppercase tracking-[0.14em] text-[var(--tlx-teal-text)]">{eyebrow}</p>
-      <h2 className="mb-0 mt-2 text-[1.6rem] font-extrabold tracking-[-0.02em] text-[var(--tlx-ink)]">{title}</h2>
+      <h2 className="m-0 text-[1.6rem] font-extrabold tracking-[-0.02em] text-[var(--tlx-ink)]">{title}</h2>
       <div className="mx-auto mt-3 max-w-[460px] text-[1rem] leading-relaxed text-[var(--tlx-ink-muted)]">{children}</div>
+      <p className="mb-0 mt-6 border-t border-[var(--tlx-line)] pt-4 text-[0.88rem] text-[var(--tlx-ink-muted)]">
+        Status: <span className="font-semibold text-[var(--tlx-ink)]">{statusLabel}</span>
+      </p>
     </div>
   );
 }

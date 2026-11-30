@@ -23,25 +23,26 @@ const STEPS = [
 
 export default function NetworkBuildStatus() {
   return (
-    <section aria-labelledby="network-build-status-heading" className="reveal-safe">
+    <section aria-labelledby="network-build-status-heading">
       <Card data-launch-state={LAUNCH_STATE}
         data-commercial-state="COMMERCIAL_LIVE=NO"
         className="gap-0 rounded-[var(--tlx-radius-lg)] border-[var(--tlx-border-interactive)] bg-[var(--tlx-surface)] text-[var(--tlx-ink)] shadow-[var(--tlx-shadow-card)]"
       >
-        <CardHeader className="gap-3 px-6 pt-7 sm:px-8">
-          <Badge
-            variant="outline"
-            className="w-fit rounded-full border-[var(--tlx-line-strong)] bg-[var(--tlx-lime-soft)] px-3 py-1 text-[0.78rem] font-bold text-[var(--tlx-ink)]"
-          >
-            Pre-launch · no live service yet
-          </Badge>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 px-6 pt-7 sm:px-8">
           <CardTitle
             id="network-build-status-heading"
+            role="heading"
             aria-level={3}
             className="text-[1.5rem] font-extrabold leading-tight tracking-[-0.02em] text-[var(--tlx-ink)]"
           >
             Where the build is
           </CardTitle>
+          <Badge
+            variant="outline"
+            className="rounded-full border-[var(--tlx-line-strong)] bg-[var(--tlx-lime-soft)] px-3 py-1 text-[0.8rem] font-semibold text-[var(--tlx-ink)]"
+          >
+            No live service yet
+          </Badge>
         </CardHeader>
         <CardContent className="px-6 pb-7 pt-5 sm:px-8">
           <ol className="relative m-0 list-none p-0">

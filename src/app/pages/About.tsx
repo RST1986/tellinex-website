@@ -1,27 +1,23 @@
-import { Cable, Eye, Lock, MapPin } from "lucide-react";
 import NetworkBuildStatus from "../components/NetworkBuildStatus";
 import LegalNoticeLinks from "../components/LegalNoticeLinks";
-import { ButtonLink, Container, Eyebrow, PageHeader } from "../components/site/ui";
+import { ButtonLink, Container, PageHeader } from "../components/site/ui";
 import { BIOGRAPHIES, COMPANY } from "../content/commercialFacts";
+import BuildStory from "../components/site/stories/BuildStory";
 
 const VALUES = [
   {
-    icon: Cable,
     title: "Resilience first",
     text: "Underground, micro-trenched fibre is our design principle, intended to reduce storm exposure compared with cable on poles.",
   },
   {
-    icon: Eye,
     title: "Honest by default",
     text: "We publish what is true today. Plans are labelled as plans, targets as targets, and prices only once they are real. We do not publish fundraising totals, licence numbers or primacy claims until they are independently evidenced.",
   },
   {
-    icon: Lock,
     title: "Run like infrastructure",
     text: "This website only takes enquiries. Network operations run in separate, access-controlled Tellinex systems.",
   },
   {
-    icon: MapPin,
     title: "Jamaica-first",
     text: "A Jamaican company building infrastructure for Jamaican homes, businesses and institutions.",
   },
@@ -41,42 +37,36 @@ export default function About() {
   return (
     <>
       <PageHeader
-        eyebrow="About Tellinex"
         title="Infrastructure Jamaica can rely on, built underground."
         lead="Tellinex Limited is a Jamaican company building fibre and digital infrastructure: a future fibre operator, enterprise connectivity provider and wholesale transport platform."
       />
 
-      <section aria-labelledby="values-heading">
-        <Container className="py-16 md:py-24">
-          <Eyebrow>What we stand for</Eyebrow>
-          <h2 id="values-heading" className="mb-0 mt-3 max-w-[640px] text-[clamp(1.8rem,3.4vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
+      <section aria-labelledby="values-heading" className="py-16 md:py-24">
+        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <h2 id="values-heading" className="m-0 max-w-[12ch] text-[clamp(1.8rem,3.4vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
             Four principles we build by.
           </h2>
-          <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2">
-            {VALUES.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="reveal-safe flex gap-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-[var(--tlx-lime-soft)]">
-                  <Icon aria-hidden="true" size={24} strokeWidth={1.9} />
-                </span>
-                <div>
-                  <h3 className="m-0 text-[1.2rem] font-bold">{title}</h3>
-                  <p className="mb-0 mt-2 text-[1rem] leading-relaxed text-[var(--tlx-ink-muted)]">{text}</p>
-                </div>
+          <dl className="m-0 divide-y divide-[var(--tlx-line)] border-y border-[var(--tlx-line)]">
+            {VALUES.map(({ title, text }) => (
+              <div key={title} className="grid gap-2 py-6 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] sm:gap-8">
+                <dt className="text-[1.15rem] font-bold tracking-[-0.01em]">{title}</dt>
+                <dd className="m-0 text-[1rem] leading-relaxed text-[var(--tlx-ink-muted)]">{text}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </Container>
       </section>
 
-      <section aria-labelledby="team-heading" className="border-y border-[var(--tlx-line)] bg-[var(--tlx-white)]">
-        <Container className="py-16 md:py-24">
-          <Eyebrow>Leadership</Eyebrow>
-          <h2 id="team-heading" className="mb-0 mt-3 text-[clamp(1.8rem,3.4vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
+      <BuildStory />
+
+      <section aria-labelledby="team-heading" className="border-y border-[var(--tlx-line)] bg-[var(--tlx-white)] py-16 md:py-24">
+        <Container>
+          <h2 id="team-heading" className="m-0 text-[clamp(1.8rem,3.4vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
             The founders.
           </h2>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {TEAM.map((member) => (
-              <article key={member.name} className="reveal-safe rounded-[var(--tlx-radius-lg)] bg-[var(--tlx-paper)] p-7 sm:p-9">
+              <article key={member.name} className="rounded-[var(--tlx-radius-lg)] bg-[var(--tlx-paper)] p-7 sm:p-9">
                 <div className="flex items-center gap-4">
                   <span
                     aria-hidden="true"
@@ -97,11 +87,10 @@ export default function About() {
         </Container>
       </section>
 
-      <section aria-labelledby="company-heading">
-        <Container className="grid gap-12 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <section aria-labelledby="company-heading" className="pt-16 md:pt-24">
+        <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
-            <Eyebrow>The company</Eyebrow>
-            <h2 id="company-heading" className="mb-0 mt-3 text-[clamp(1.8rem,3.4vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
+            <h2 id="company-heading" className="m-0 text-[clamp(1.8rem,3.4vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
               {COMPANY.legalName}
             </h2>
             <dl className="mb-0 mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-4 text-[1rem]">

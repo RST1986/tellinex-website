@@ -140,7 +140,6 @@ export default function Register() {
 
   return (
     <FormPage
-      eyebrow="Register interest"
       title="Help us plan where to build."
       lead="Tell us where you are and what you need. Registrations show us where demand is, and that shapes the build plan."
       points={[
@@ -170,7 +169,7 @@ export default function Register() {
                 </Select>
               </Field>
               <Field id="reg-community" label="Neighbourhood">
-                <TextInput id="reg-community" value={form.community} onChange={(e) => updateField("community", e.target.value)} maxLength={200} placeholder="e.g. New Kingston" />
+                <TextInput id="reg-community" value={form.community} onChange={(e) => updateField("community", e.target.value)} maxLength={200} placeholder="Your neighbourhood" />
               </Field>
               <Field id="reg-type" label="For" required>
                 <Select id="reg-type" value={form.type} onChange={(e) => updateField("type", e.target.value)} required>
@@ -227,7 +226,7 @@ export default function Register() {
           </form>
         </FormCard>
       ) : (
-        <FormSuccess eyebrow="REQUEST RECEIVED" title="Thank you. You're registered.">
+        <FormSuccess status="REQUEST RECEIVED" title="Thank you. You're registered.">
           Your interest registration was received. It is not a service activation and not a contract. We will contact
           you if and when service is offered in your area.
         </FormSuccess>

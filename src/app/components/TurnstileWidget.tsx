@@ -12,7 +12,7 @@ type TurnstileApi = {
     options: {
       sitekey: string;
       action: string;
-      appearance: "always";
+      appearance: "always" | "execute" | "interaction-only";
       theme: "light" | "dark" | "auto";
       callback: (token: string) => void;
       "expired-callback": () => void;
@@ -94,7 +94,7 @@ const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidgetProps>(
           widgetIdRef.current = window.turnstile.render(containerRef.current, {
             sitekey: TURNSTILE_SITE_KEY,
             action,
-            appearance: "always",
+            appearance: "interaction-only",
             theme: "light",
             callback: (token) => onTokenChange(token),
             "expired-callback": () => onTokenChange(null),
@@ -121,7 +121,7 @@ const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidgetProps>(
     }, [action, onTokenChange, onUnavailable]);
 
     return (
-      <div className="flex min-h-[65px] items-center justify-start">
+      <div className="flex items-center justify-start">
         <div ref={containerRef} role="group" aria-label="Security verification" />
       </div>
     );

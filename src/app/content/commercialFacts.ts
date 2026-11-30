@@ -33,6 +33,28 @@ export const FIRST_CLAIM_REQUIRES_INDEPENDENT_EVIDENCE = true;
 export const LEGAL_REVIEW_REQUIRED = true;
 
 /**
+ * What tellinex.com serves.
+ * - "landing": one page plus short legal pages. No forms, no personal data collected, no assistant.
+ *   Used while Tellinex is not yet registered (company or Information Commissioner): the Data
+ *   Protection Act, 2020 s.15 prohibits processing personal data before controller registration.
+ * - "full": the complete site (services, forms, reviews, status). Switch when construction starts,
+ *   the company and its data-controller registration exist, and legal pages are signed off.
+ */
+export const SITE_MODE: "landing" | "full" = "landing";
+
+/**
+ * Construction start for the landing-page countdown. ISO 8601 with offset, e.g.
+ * "2027-03-01T09:00:00-05:00" (Jamaica). null = not yet decided: the clock shows
+ * "date to be announced" and never invents a date. Founder decision only.
+ */
+export const CONSTRUCTION_START: CommercialFact<string | null> = {
+  value: null,
+  class: "PLANNED",
+  public: true,
+  note: "Founder decision 2026-11-30: date not yet set.",
+};
+
+/**
  * Public build log (/build). Aggregate, founder-approved construction figures only: no locations,
  * corridors or dates of future work. Switch `public` to true only after the first approved
  * snapshot exists in v_public_build_ledger (see docs/build-ledger/README.md).

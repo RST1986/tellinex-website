@@ -1,4 +1,5 @@
 import { ButtonLink, Container } from "../components/site/ui";
+import { COMPANY, SITE_MODE } from "../content/commercialFacts";
 
 export default function NotFound() {
   return (
@@ -14,7 +15,7 @@ export default function NotFound() {
           <ButtonLink to="/" variant="dark" arrow>
             Go to the home page
           </ButtonLink>
-          <ButtonLink to="/contact" variant="outline">
+          <ButtonLink to={SITE_MODE === "landing" ? `mailto:${COMPANY.publicEmail}` : "/contact"} variant="outline">
             Contact us
           </ButtonLink>
         </div>

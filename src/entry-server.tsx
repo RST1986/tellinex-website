@@ -11,4 +11,5 @@ export function render(url: string): string {
   );
 }
 
-export { ROUTES, NOT_FOUND_META, FAQ, SITE_ORIGIN } from "./app/content/site";
+export { ROUTES, FULL_ROUTES, NOT_FOUND_META, FAQ, SITE_ORIGIN } from "./app/content/site";
+export { SITE_MODE } from "./app/content/commercialFacts";

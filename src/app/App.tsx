@@ -9,12 +9,30 @@ import Status from "./pages/Status";
 import Contact from "./pages/Contact";
 import Reviews from "./pages/Reviews";
 import BuildLog from "./pages/BuildLog";
-import { BUILD_LEDGER } from "./content/commercialFacts";
+import { BUILD_LEDGER, SITE_MODE } from "./content/commercialFacts";
+import LandingLayout from "./components/LandingLayout";
+import Landing from "./pages/Landing";
+import LandingPrivacy from "./pages/LandingPrivacy";
+import LandingTerms from "./pages/LandingTerms";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 
+function LandingApp() {
+  return (
+    <Routes>
+      <Route element={<LandingLayout />}>
+        <Route index element={<Landing />} />
+        <Route path="privacy" element={<LandingPrivacy />} />
+        <Route path="terms" element={<LandingTerms />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
+}
+
 export default function App() {
+  if (SITE_MODE === "landing") return <LandingApp />;
   return (
     <Routes>
       <Route element={<Layout />}>

@@ -16,7 +16,7 @@ const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 
 const entry = fs.readdirSync(ssrDir).find((file) => /^entry-server\.(m?js)$/.test(file));
 if (!entry) throw new Error("prerender: dist-ssr/entry-server.js missing — run the SSR build first");
-const { render, ROUTES, NOT_FOUND_META, FAQ, SITE_ORIGIN } = await import(pathToFileURL(path.join(ssrDir, entry)).href);
+const { render, ROUTES, FULL_ROUTES, NOT_FOUND_META, FAQ, SITE_ORIGIN, SITE_MODE } = await import(pathToFileURL(path.join(ssrDir, entry)).href);
 
 const escapeAttr = (value) =>
   String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -73,6 +73,27 @@ for (const meta of ROUTES) {
 }
 fs.writeFileSync(path.join(dist, "404.html"), page("/__not-found__", NOT_FOUND_META));
 written.push("404 -> dist/404.html");
+
+// Sitemap always matches the routes actually served.
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...ROUTES.filter((r) => !r.noindex).map((r) => `  <url><loc>${SITE_ORIGIN}${r.path === "/" ? "/" : r.path}</loc></url>`),
+  "</urlset>",
+  "",
+].join("\n");
+fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
+written.push(`sitemap -> dist/sitemap.xml (${ROUTES.length} urls)`);
+
+// Landing mode: full-site paths redirect temporarily (302) to the landing page.
+if (SITE_MODE === "landing") {
+  const served = new Set(ROUTES.map((r) => r.path));
+  const lines = FULL_ROUTES.filter((r) => !served.has(r.path)).map((r) => `${r.path} / 302`);
+  if (lines.length) {
+    fs.appendFileSync(path.join(dist, "_redirects"), `\n# SITE_MODE=landing: full-site paths return when SITE_MODE=full\n${lines.join("\n")}\n`);
+    written.push(`_redirects -> ${lines.length} landing redirects`);
+  }
+}
 
 fs.rmSync(ssrDir, { recursive: true, force: true });
 console.log(`prerender: ${written.length} pages`);

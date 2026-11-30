@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight, Plus } from "lucide-react";
 import NetworkBuildStatus from "../components/NetworkBuildStatus";
 import UndergroundIllustration from "../components/site/UndergroundIllustration";
-import ScrollStory from "../components/site/ScrollStory";
+import StormStory from "../components/site/stories/StormStory";
 import { ButtonLink, Container, StatusLine } from "../components/site/ui";
 import { useRevealSafe } from "../lib/useRevealSafe";
 import { FAQ } from "../content/site";
@@ -95,7 +95,7 @@ export default function Home() {
       </section>
 
       {/* ─── WHY UNDERGROUND: the one authored motion moment ─── */}
-      <ScrollStory />
+      <StormStory />
 
       {/* ─── BUILD STATUS ─── */}
       <section aria-labelledby="open-heading" className="py-20 md:py-28">
@@ -108,7 +108,7 @@ export default function Home() {
               No countdown clocks, no invented coverage maps, no prices before they are real. When a milestone is
               approved, it appears here.
             </p>
-            <Link
+            <Link viewTransition
               to="/about"
               className="mt-7 inline-flex items-center gap-2 text-[1rem] font-bold text-[var(--tlx-teal-text)] no-underline hover:underline"
             >
@@ -133,7 +133,7 @@ export default function Home() {
           <ul className="m-0 mt-12 list-none border-t border-[var(--tlx-ink)] p-0">
             {SERVICES.map(({ title, audience, text }) => (
               <li key={title} className="border-b border-[var(--tlx-line)]">
-                <Link
+                <Link viewTransition
                   to="/services"
                   className="group grid items-baseline gap-x-8 gap-y-1 py-6 text-[var(--tlx-ink)] no-underline md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.4fr)_auto]"
                 >
@@ -162,7 +162,7 @@ export default function Home() {
               Straight answers.
             </h2>
             <p className="mb-0 mt-5 max-w-[380px] text-[1.02rem] leading-relaxed text-[var(--tlx-ink-muted)]">
-              Something else? <Link to="/contact" className="font-bold text-[var(--tlx-teal-text)]">Ask us directly</Link>.
+              Something else? <Link viewTransition to="/contact" className="font-bold text-[var(--tlx-teal-text)]">Ask us directly</Link>.
             </p>
           </div>
           <div className="divide-y divide-[var(--tlx-line)] border-y border-[var(--tlx-line)]">

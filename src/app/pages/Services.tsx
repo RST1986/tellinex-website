@@ -1,6 +1,7 @@
 import { Building, Building2, Check, Globe, Home } from "lucide-react";
 import LegalNoticeLinks from "../components/LegalNoticeLinks";
 import { ButtonLink, Container, PageHeader } from "../components/site/ui";
+import NetworkStory from "../components/site/stories/NetworkStory";
 import {
   NETWORK_DESIGN_PRINCIPLE,
   PRICING_CTA_ENTERPRISE,
@@ -83,6 +84,8 @@ export default function Services() {
         title="What we plan to offer."
         lead={`${NETWORK_DESIGN_PRINCIPLE.value} None of these services is live yet, and no price on this page is an offer.`}
       />
+
+      <NetworkStory />
 
       <Container className="py-16 md:py-20">
         <div className="grid gap-5 md:grid-cols-2">

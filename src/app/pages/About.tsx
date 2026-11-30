@@ -2,6 +2,7 @@ import NetworkBuildStatus from "../components/NetworkBuildStatus";
 import LegalNoticeLinks from "../components/LegalNoticeLinks";
 import { ButtonLink, Container, PageHeader } from "../components/site/ui";
 import { BIOGRAPHIES, COMPANY } from "../content/commercialFacts";
+import BuildStory from "../components/site/stories/BuildStory";
 
 const VALUES = [
   {
@@ -55,6 +56,8 @@ export default function About() {
           </dl>
         </Container>
       </section>
+
+      <BuildStory />
 
       <section aria-labelledby="team-heading" className="border-y border-[var(--tlx-line)] bg-[var(--tlx-white)] py-16 md:py-24">
         <Container>

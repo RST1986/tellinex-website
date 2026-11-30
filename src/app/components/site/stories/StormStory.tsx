@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { ease, ramp, useScrollVars, window01 } from "../../../lib/useScrollVars";
 
 /**
  * Scroll-driven story: calm street → storm takes the aerial line → camera drops under the road
@@ -24,55 +25,25 @@ const CAPTIONS = [
   },
 ];
 
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
-const ramp = (p: number, start: number, end: number) => clamp((p - start) / (end - start));
+function compute(p: number) {
+  const dive = ramp(p, 0.62, 0.9);
+  return {
+    storm: ramp(p, 0.18, 0.46),
+    snap: ramp(p, 0.5, 0.56),
+    dive: ease(dive),
+    c1: 1 - ramp(p, 0.24, 0.3),
+    c2: window01(p, 0.3, 0.36, 0.6, 0.66),
+    c3: ramp(p, 0.68, 0.76),
+  };
+}
 
-export default function ScrollStory() {
+export default function StormStory() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches) return;
-
-    section.classList.add("story-live");
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const rect = section.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - window.innerHeight);
-      const p = clamp(-rect.top / travel);
-      const storm = ramp(p, 0.18, 0.46);
-      const snap = ramp(p, 0.5, 0.56);
-      const dive = ramp(p, 0.62, 0.9);
-      const s = section.style;
-      s.setProperty("--p", p.toFixed(4));
-      s.setProperty("--storm", storm.toFixed(4));
-      s.setProperty("--snap", snap.toFixed(4));
-      s.setProperty("--dive", (dive * dive * (3 - 2 * dive)).toFixed(4));
-      s.setProperty("--c1", (1 - ramp(p, 0.24, 0.3)).toFixed(3));
-      s.setProperty("--c2", Math.min(ramp(p, 0.3, 0.36), 1 - ramp(p, 0.6, 0.66)).toFixed(3));
-      s.setProperty("--c3", ramp(p, 0.68, 0.76).toFixed(3));
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-      section.classList.remove("story-live");
-    };
-  }, []);
+  useScrollVars(sectionRef, compute);
 
   return (
-    <section ref={sectionRef} aria-labelledby="story-heading" className="story bg-[var(--tlx-night)] text-[var(--tlx-paper)]">
+    <section ref={sectionRef} aria-labelledby="story-heading" className="story story-storm bg-[var(--tlx-night)] text-[var(--tlx-paper)]">
       <h2 id="story-heading" className="sr-only">
         Why we are building underground
       </h2>
@@ -190,7 +161,7 @@ export default function ScrollStory() {
 
         <div className="story-captions">
           {CAPTIONS.map((caption, index) => (
-            <div key={caption.title} className={`story-caption story-caption-${index + 1}`}>
+            <div key={caption.title} className={`story-caption story-caption-${index + 1} ${index === 2 ? "pos-bl" : "pos-tr"}`}>
               <p className="m-0 text-[clamp(1.75rem,3.6vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.03em]">
                 {caption.title}
               </p>

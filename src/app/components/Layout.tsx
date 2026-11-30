@@ -76,12 +76,12 @@ export default function Layout() {
 
       {/* ─── HEADER ─── */}
       <header
-        className={`sticky top-0 z-50 bg-[var(--tlx-bg-nav)] [backdrop-filter:saturate(1.4)_blur(14px)] transition-shadow ${
+        className={`site-header sticky top-0 z-50 bg-[var(--tlx-bg-nav)] [backdrop-filter:saturate(1.4)_blur(14px)] transition-shadow ${
           scrolled || menuOpen ? "shadow-[0_1px_0_var(--tlx-line)]" : ""
         }`}
       >
         <nav aria-label="Primary" className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8">
-          <Link to="/" className="flex shrink-0 items-center rounded-lg" aria-label="Tellinex home">
+          <Link viewTransition to="/" className="flex shrink-0 items-center rounded-lg" aria-label="Tellinex home">
             <img
               src="/brand/tellinex-logo-ink.svg"
               alt="Tellinex"
@@ -95,7 +95,7 @@ export default function Layout() {
             {NAV.filter((n) => n.primary).map((n) => {
               const active = location.pathname === n.to;
               return (
-                <Link
+                <Link viewTransition
                   key={n.to}
                   to={n.to}
                   aria-current={active ? "page" : undefined}
@@ -112,7 +112,7 @@ export default function Layout() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Link
+            <Link viewTransition
               to="/register"
               className="hidden min-h-11 items-center rounded-full bg-[var(--tlx-accent)] px-5 [font-family:var(--tlx-font-display)] text-[0.95rem] font-bold text-[var(--tlx-primary-contrast)] no-underline transition-transform active:scale-[0.98] sm:inline-flex"
             >
@@ -147,7 +147,7 @@ export default function Layout() {
               const active = location.pathname === n.to;
               return (
                 <li key={n.to} className="border-b border-[var(--tlx-line)]">
-                  <Link
+                  <Link viewTransition
                     to={n.to}
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
@@ -163,7 +163,7 @@ export default function Layout() {
               );
             })}
           </ul>
-          <Link
+          <Link viewTransition
             to="/register"
             className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-[var(--tlx-accent)] [font-family:var(--tlx-font-display)] text-[1rem] font-bold text-[var(--tlx-primary-contrast)] no-underline"
           >
@@ -203,7 +203,7 @@ export default function Layout() {
             <nav aria-label="Footer navigation">
               <h2 className={FOOTER_HEADING_CLASS}>Explore</h2>
               {NAV.map((n) => (
-                <Link
+                <Link viewTransition
                   key={n.to}
                   to={n.to}
                   aria-current={location.pathname === n.to ? "page" : undefined}
@@ -217,7 +217,7 @@ export default function Layout() {
             <div>
               <h2 className={FOOTER_HEADING_CLASS}>Planned services</h2>
               {["Residential fibre", "Business fibre", "Enterprise", "Wholesale & backhaul"].map((s) => (
-                <Link key={s} to="/services" className={FOOTER_LINK_CLASS}>
+                <Link viewTransition key={s} to="/services" className={FOOTER_LINK_CLASS}>
                   {s}
                 </Link>
               ))}
@@ -238,10 +238,10 @@ export default function Layout() {
           <div className="mt-14 flex flex-col gap-3 border-t border-[var(--tlx-night-2)] pt-6 text-[0.88rem] text-[var(--tlx-night-text)] sm:flex-row sm:items-center sm:justify-between">
             <p className="m-0">© 2026 {COMPANY.legalName}</p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <Link to="/privacy" className="text-[var(--tlx-paper)] no-underline hover:underline">
+              <Link viewTransition to="/privacy" className="text-[var(--tlx-paper)] no-underline hover:underline">
                 Privacy (draft)
               </Link>
-              <Link to="/terms" className="text-[var(--tlx-paper)] no-underline hover:underline">
+              <Link viewTransition to="/terms" className="text-[var(--tlx-paper)] no-underline hover:underline">
                 Terms (draft)
               </Link>
               <span>Legal pages are drafts under legal review</span>

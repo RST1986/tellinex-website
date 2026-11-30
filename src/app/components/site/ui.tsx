@@ -96,7 +96,7 @@ export function ButtonLink({
     );
   }
   return (
-    <Link to={to} className={classes}>
+    <Link viewTransition to={to} className={classes}>
       {content}
     </Link>
   );

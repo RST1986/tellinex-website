@@ -43,6 +43,18 @@ export const LEGAL_REVIEW_REQUIRED = true;
 export const SITE_MODE: "landing" | "full" = "landing";
 
 /**
+ * Construction start for the landing-page countdown. ISO 8601 with offset, e.g.
+ * "2027-03-01T09:00:00-05:00" (Jamaica). null = not yet decided: the clock shows
+ * "date to be announced" and never invents a date. Founder decision only.
+ */
+export const CONSTRUCTION_START: CommercialFact<string | null> = {
+  value: null,
+  class: "PLANNED",
+  public: true,
+  note: "Founder decision 2026-11-30: date not yet set.",
+};
+
+/**
  * Public build log (/build). Aggregate, founder-approved construction figures only: no locations,
  * corridors or dates of future work. Switch `public` to true only after the first approved
  * snapshot exists in v_public_build_ledger (see docs/build-ledger/README.md).

@@ -3,7 +3,6 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
-  type CSSProperties,
 } from "react";
 import { TURNSTILE_SITE_KEY } from "../lib/publicForms";
 
@@ -14,7 +13,7 @@ type TurnstileApi = {
       sitekey: string;
       action: string;
       appearance: "always";
-      theme: "dark";
+      theme: "light" | "dark" | "auto";
       callback: (token: string) => void;
       "expired-callback": () => void;
       "error-callback": () => void;
@@ -70,14 +69,6 @@ function loadTurnstile(): Promise<void> {
   return scriptPromise;
 }
 
-const containerStyle: CSSProperties = {
-  minHeight: "65px",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  marginBottom: "16px",
-};
-
 const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidgetProps>(
   function TurnstileWidget({ action, onTokenChange, onUnavailable }, ref) {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -104,7 +95,7 @@ const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidgetProps>(
             sitekey: TURNSTILE_SITE_KEY,
             action,
             appearance: "always",
-            theme: "dark",
+            theme: "light",
             callback: (token) => onTokenChange(token),
             "expired-callback": () => onTokenChange(null),
             "error-callback": () => {
@@ -130,8 +121,8 @@ const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidgetProps>(
     }, [action, onTokenChange, onUnavailable]);
 
     return (
-      <div style={containerStyle}>
-        <div ref={containerRef} aria-label="Security verification" />
+      <div className="flex min-h-[65px] items-center justify-start">
+        <div ref={containerRef} role="group" aria-label="Security verification" />
       </div>
     );
   },

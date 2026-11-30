@@ -174,12 +174,18 @@ export const BIOGRAPHIES = {
   omarGentles: {
     class: "FOUNDER_PROVIDED_UNVERIFIED" as const,
     public: true,
+    name: "Omar Gentles",
+    role: "Co-Founder & Chief Executive Officer",
+    bio: "Jamaican co-founder leading commercial strategy, regulatory engagement and cybersecurity architecture.",
     note: "Biography supplied by founders. Certifications and titles are not independently evidenced in this repository. Do not invent corrections.",
   },
   ruiSantos: {
     class: "FOUNDER_PROVIDED_UNVERIFIED" as const,
     public: true,
-    note: "Biography supplied by founders. Historical FTTH claims are not independently evidenced here. Do not invent corrections.",
+    name: "Rui Santos",
+    role: "Co-Founder & Chief Operating Officer",
+    bio: "Telecommunications engineer with 21 years in fibre networks, including FTTH deployment at Portugal Telecom, and a Fujikura-certified splicing trainer. Leads network design and build.",
+    note: "Biography supplied by the founder (role and history stated by Rui Santos). Historical FTTH claims are not independently evidenced here. Do not invent corrections.",
   },
 } as const;
 

@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { gsap } from "gsap";
-import { AlertCircle, CheckCircle, Mail, MapPin, MessageSquare, Phone, Signal, User } from "lucide-react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
 import TurnstileWidget, { type TurnstileWidgetHandle } from "../components/TurnstileWidget";
-import LegalNoticeLinks from "../components/LegalNoticeLinks";
+import FormPage, { FormCard } from "../components/site/FormPage";
+import { ChoiceChip, Field, FormError, FormNote, FormSuccess, Select, SubmitButton, TextArea, TextInput } from "../components/site/ui";
 import { submitPublicForm } from "../lib/publicForms";
 
 const PARISHES = [
@@ -72,16 +71,7 @@ export default function Register() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-  const formRef = useRef<HTMLDivElement>(null);
   const turnstileRef = useRef<TurnstileWidgetHandle>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".reg-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" });
-      gsap.fromTo(".reg-form", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: 0.3 });
-    });
-    return () => ctx.revert();
-  }, []);
 
   const updateField = <K extends keyof RegistrationForm>(field: K, value: RegistrationForm[K]) => {
     setForm((current) => ({ ...current, [field]: value }));
@@ -137,9 +127,6 @@ export default function Register() {
         comments: form.comments.trim() || null,
       });
 
-      if (formRef.current) {
-        await gsap.to(formRef.current, { opacity: 0, y: -20, duration: 0.35 });
-      }
       setSubmitted(true);
       setForm(INITIAL_FORM);
     } catch (error) {
@@ -151,132 +138,78 @@ export default function Register() {
     }
   };
 
-  const inputStyle: CSSProperties = {
-    width: "100%",
-    padding: "10px 14px",
-    background: "rgba(0,199,177,0.05)",
-    border: "1px solid rgba(0,199,177,0.25)",
-    borderRadius: "6px",
-    color: "#fff",
-    fontFamily: '"Nunito", sans-serif',
-    fontSize: "0.88rem",
-    outline: "none",
-  };
-
-  const labelStyle: CSSProperties = {
-    display: "block",
-    fontFamily: '"Nunito", sans-serif',
-    fontSize: "0.78rem",
-    color: "rgba(255,255,255,0.5)",
-    marginBottom: "6px",
-  };
-
-  const selectStyle: CSSProperties = { ...inputStyle, appearance: "none", paddingRight: "32px" };
-  const focus = (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    event.currentTarget.style.borderColor = "rgba(0,199,177,0.7)";
-    event.currentTarget.style.boxShadow = "0 0 12px rgba(0,199,177,0.15)";
-  };
-  const blur = (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    event.currentTarget.style.borderColor = "rgba(0,199,177,0.25)";
-    event.currentTarget.style.boxShadow = "none";
-  };
-
   return (
-    <div className="px-4 sm:px-6 py-20 max-w-2xl mx-auto">
-      <div className="text-center mb-12 reg-title">
-        <div className="flex items-center justify-center gap-2 mb-4">
-          <Signal className="w-4 h-4 text-[#A3E635]" />
-          <span style={{ fontFamily: "monospace", fontSize: "0.65rem", letterSpacing: "0.25em", color: "#A3E635", textTransform: "uppercase", border: "1px solid rgba(163,230,53,0.4)", padding: "3px 12px", borderRadius: "2px", background: "rgba(163,230,53,0.06)" }}>
-            INTEREST REGISTRATION — NOT A CONTRACT
-          </span>
-          <Signal className="w-4 h-4 text-[#A3E635]" />
-        </div>
-        <h1 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: "clamp(1.8rem, 5vw, 2.8rem)", color: "#fff", marginBottom: "12px" }}>
-          Register Your Interest
-        </h1>
-        <div style={{ height: "3px", width: "5rem", background: "linear-gradient(90deg, #00C7B1, #A3E635)", borderRadius: "2px", margin: "0 auto 16px" }} />
-        <p style={{ fontFamily: '"Nunito", sans-serif', fontSize: "1rem", color: "rgba(255,255,255,0.5)", maxWidth: "480px", margin: "0 auto" }}>
-          Register interest for launch updates. This is not a service contract and does not activate connectivity.
-        </p>
-      </div>
-
+    <FormPage
+      eyebrow="Register interest"
+      title="Help us plan where to build."
+      lead="Tell us where you are and what you need. Registrations show us where demand is, and that shapes the build plan."
+      points={[
+        "Free, and takes about a minute",
+        "Not a contract and not an order",
+        "No payment is taken",
+        "Ask us to delete your details at any time",
+      ]}
+    >
       {!submitted ? (
-        <div ref={formRef} className="reg-form">
-          <form onSubmit={handleSubmit} style={{ background: "rgba(0,199,177,0.03)", border: "1px solid rgba(0,199,177,0.18)", borderRadius: "10px", padding: "32px", backdropFilter: "blur(8px)" }}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label htmlFor="reg-full-name" style={labelStyle}><User size={12} style={{ display: "inline", marginRight: "4px" }} />Full name *</label>
-                <input id="reg-full-name" value={form.fullName} onChange={(e) => updateField("fullName", e.target.value)} onFocus={focus} onBlur={blur} type="text" required maxLength={120} placeholder="Your name" style={inputStyle} />
-              </div>
-              <div>
-                <label htmlFor="reg-email" style={labelStyle}><Mail size={12} style={{ display: "inline", marginRight: "4px" }} />Email *</label>
-                <input id="reg-email" value={form.email} onChange={(e) => updateField("email", e.target.value)} onFocus={focus} onBlur={blur} type="email" required maxLength={254} placeholder="your@email.com" style={inputStyle} />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label htmlFor="reg-phone" style={labelStyle}><Phone size={12} style={{ display: "inline", marginRight: "4px" }} />Phone</label>
-                <input id="reg-phone" value={form.phone} onChange={(e) => updateField("phone", e.target.value)} onFocus={focus} onBlur={blur} type="tel" maxLength={25} placeholder="+1-876-..." style={inputStyle} />
-              </div>
-              <div>
-                <label htmlFor="reg-parish" style={labelStyle}><MapPin size={12} style={{ display: "inline", marginRight: "4px" }} />Parish *</label>
-                <select id="reg-parish" value={form.parish} onChange={(e) => updateField("parish", e.target.value)} required style={selectStyle}>
+        <FormCard>
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field id="reg-full-name" label="Full name" required>
+                <TextInput id="reg-full-name" name="name" autoComplete="name" value={form.fullName} onChange={(e) => updateField("fullName", e.target.value)} type="text" required maxLength={120} />
+              </Field>
+              <Field id="reg-email" label="Email" required>
+                <TextInput id="reg-email" name="email" autoComplete="email" inputMode="email" value={form.email} onChange={(e) => updateField("email", e.target.value)} type="email" required maxLength={254} />
+              </Field>
+              <Field id="reg-phone" label="Phone">
+                <TextInput id="reg-phone" name="tel" autoComplete="tel" inputMode="tel" value={form.phone} onChange={(e) => updateField("phone", e.target.value)} type="tel" maxLength={25} placeholder="+1 876 …" />
+              </Field>
+              <Field id="reg-parish" label="Parish" required>
+                <Select id="reg-parish" value={form.parish} onChange={(e) => updateField("parish", e.target.value)} required>
                   <option value="" disabled>Select your parish</option>
                   {PARISHES.map((parish) => <option key={parish} value={parish}>{parish}</option>)}
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label htmlFor="reg-community" style={labelStyle}>Community / Neighbourhood</label>
-                <input id="reg-community" value={form.community} onChange={(e) => updateField("community", e.target.value)} onFocus={focus} onBlur={blur} maxLength={200} placeholder="e.g. New Kingston" style={inputStyle} />
-              </div>
-              <div>
-                <label htmlFor="reg-type" style={labelStyle}>Type *</label>
-                <select id="reg-type" value={form.type} onChange={(e) => updateField("type", e.target.value)} required style={selectStyle}>
-                  <option value="" disabled>Residential or Business?</option>
-                  <option value="residential">Residential</option>
+                </Select>
+              </Field>
+              <Field id="reg-community" label="Neighbourhood">
+                <TextInput id="reg-community" value={form.community} onChange={(e) => updateField("community", e.target.value)} maxLength={200} placeholder="e.g. New Kingston" />
+              </Field>
+              <Field id="reg-type" label="For" required>
+                <Select id="reg-type" value={form.type} onChange={(e) => updateField("type", e.target.value)} required>
+                  <option value="" disabled>Home, business or both?</option>
+                  <option value="residential">Home</option>
                   <option value="business">Business</option>
                   <option value="both">Both</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label htmlFor="reg-provider" style={labelStyle}>Current provider</label>
-                <select id="reg-provider" value={form.provider} onChange={(e) => updateField("provider", e.target.value)} style={selectStyle}>
+                </Select>
+              </Field>
+              <Field id="reg-provider" label="Current provider">
+                <Select id="reg-provider" value={form.provider} onChange={(e) => updateField("provider", e.target.value)}>
                   <option value="">Who do you use now?</option>
                   {PROVIDERS.map((provider) => <option key={provider} value={provider}>{provider}</option>)}
-                </select>
-              </div>
-              <div>
-                <label htmlFor="reg-monthly-spend" style={labelStyle}>Monthly spend</label>
-                <select id="reg-monthly-spend" value={form.monthlySpend} onChange={(e) => updateField("monthlySpend", e.target.value)} style={selectStyle}>
+                </Select>
+              </Field>
+              <Field id="reg-monthly-spend" label="Monthly spend today">
+                <Select id="reg-monthly-spend" value={form.monthlySpend} onChange={(e) => updateField("monthlySpend", e.target.value)}>
                   <option value="">What do you pay now?</option>
                   {SPEND_RANGES.map((range) => <option key={range} value={range}>{range}</option>)}
-                </select>
-              </div>
+                </Select>
+              </Field>
             </div>
 
-            <div className="mb-5">
-              <label style={labelStyle}>What matters most to you? (pick all that apply)</label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-2">
+            <fieldset className="m-0 border-0 p-0">
+              <legend className="mb-3 p-0 text-[0.92rem] font-semibold text-[var(--tlx-ink)]">
+                What matters most to you? <span className="ml-1 text-[0.82rem] font-medium text-[var(--tlx-ink-muted)]">pick any</span>
+              </legend>
+              <div className="grid gap-2 sm:grid-cols-2">
                 {PRIORITIES.map((priority) => (
-                  <label key={priority} className="flex items-center gap-2 cursor-pointer" style={{ fontFamily: '"Nunito", sans-serif', fontSize: "0.78rem", color: "rgba(255,255,255,0.55)", padding: "6px 10px", border: "1px solid rgba(0,199,177,0.12)", borderRadius: "5px" }}>
-                    <input checked={form.priorities.includes(priority)} onChange={() => togglePriority(priority)} type="checkbox" style={{ accentColor: "#00C7B1", width: "14px", height: "14px" }} />
+                  <ChoiceChip key={priority} checked={form.priorities.includes(priority)} onChange={() => togglePriority(priority)}>
                     {priority}
-                  </label>
+                  </ChoiceChip>
                 ))}
               </div>
-            </div>
+            </fieldset>
 
-            <div className="mb-6">
-              <label htmlFor="reg-comments" style={labelStyle}><MessageSquare size={12} style={{ display: "inline", marginRight: "4px" }} />Anything else?</label>
-              <textarea id="reg-comments" value={form.comments} onChange={(e) => updateField("comments", e.target.value)} onFocus={focus} onBlur={blur} rows={3} maxLength={4000} placeholder="Tell us what you need from your internet..." style={{ ...inputStyle, resize: "vertical" }} />
-            </div>
+            <Field id="reg-comments" label="Anything else?">
+              <TextArea id="reg-comments" value={form.comments} onChange={(e) => updateField("comments", e.target.value)} rows={3} maxLength={4000} placeholder="What do you need from your internet?" />
+            </Field>
 
             <TurnstileWidget
               ref={turnstileRef}
@@ -285,33 +218,20 @@ export default function Register() {
               onUnavailable={handleTurnstileUnavailable}
             />
 
-            {submitError && (
-              <div role="alert" style={{ display: "flex", alignItems: "flex-start", gap: "8px", marginBottom: "16px", padding: "12px", borderRadius: "6px", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", color: "#fca5a5", fontFamily: '"Nunito", sans-serif', fontSize: "0.82rem" }}>
-                <AlertCircle size={16} style={{ flexShrink: 0, marginTop: "1px" }} />
-                <span>{submitError}</span>
-              </div>
-            )}
+            <div role="alert">{submitError && <FormError message={submitError} />}</div>
 
-            <button disabled={submitting || !turnstileToken} type="submit" style={{ width: "100%", padding: "14px", background: submitting || !turnstileToken ? "rgba(163,230,53,0.55)" : "#A3E635", color: "#040d14", fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: "0.9rem", letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px", border: "none", cursor: submitting ? "wait" : !turnstileToken ? "not-allowed" : "pointer" }}>
-              {submitting ? "SUBMITTING..." : "REGISTER MY INTEREST"}
-            </button>
-            <p className="text-center mt-3" style={{ fontFamily: '"Nunito", sans-serif', fontSize: "0.7rem", color: "rgba(255,255,255,0.25)" }}>
-              Interest only. Request received is not service activated. No payment is taken here.
-            </p>
+            <SubmitButton busy={submitting} disabled={!turnstileToken} busyLabel="Submitting…">
+              Register my interest
+            </SubmitButton>
+            <FormNote>Interest only. A received request is not service activation. No payment is taken here.</FormNote>
           </form>
-        </div>
+        </FormCard>
       ) : (
-        <div role="status" className="text-center" style={{ background: "rgba(0,199,177,0.08)", border: "1px solid rgba(0,199,177,0.5)", borderRadius: "10px", padding: "48px 32px" }}>
-          <CheckCircle size={48} style={{ color: "#A3E635", margin: "0 auto 16px" }} />
-          <h3 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700, color: "#fff", fontSize: "1.4rem", marginBottom: "8px" }}>REQUEST RECEIVED</h3>
-          <p style={{ fontFamily: '"Nunito", sans-serif', color: "rgba(255,255,255,0.5)", fontSize: "0.95rem", lineHeight: 1.6 }}>
-            Your interest registration was received. This is not a service activation and not a contract.
-            <br />
-            <span style={{ color: "#00C7B1", fontWeight: 600 }}>We will contact you if and when service is offered in your area.</span>
-          </p>
-        </div>
+        <FormSuccess eyebrow="REQUEST RECEIVED" title="Thank you. You're registered.">
+          Your interest registration was received. It is not a service activation and not a contract. We will contact
+          you if and when service is offered in your area.
+        </FormSuccess>
       )}
-      <LegalNoticeLinks />
-    </div>
+    </FormPage>
   );
 }

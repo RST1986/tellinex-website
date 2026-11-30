@@ -1,34 +1,72 @@
-import { LEGAL_REVIEW_REQUIRED } from "../content/commercialFacts";
-import LegalNoticeLinks from "../components/LegalNoticeLinks";
+import LegalPage from "../components/site/LegalPage";
+import { COMPANY, LEGAL_REVIEW_REQUIRED } from "../content/commercialFacts";
 
 export default function Privacy() {
   return (
-    <div className="px-4 sm:px-6 py-20 max-w-3xl mx-auto">
-      <h1 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: "clamp(2rem, 5vw, 3rem)", color: "#fff", marginBottom: "12px" }}>
-        Privacy notice
-      </h1>
-      <p style={{ fontFamily: "monospace", fontSize: "0.7rem", letterSpacing: "0.14em", color: "#A3E635", marginBottom: "16px" }}>
-        DRAFT · LEGAL_REVIEW_REQUIRED={LEGAL_REVIEW_REQUIRED ? "YES" : "NO"}
+    <LegalPage
+      eyebrow="Privacy notice"
+      title="How we handle your details."
+      lead="What we collect on this website, why, who processes it, and the rights you have under the Jamaican Data Protection Act, 2020."
+      draft={LEGAL_REVIEW_REQUIRED}
+    >
+      <h2>Who we are</h2>
+      <p>
+        {COMPANY.legalName}, {COMPANY.hqCity}. Contact us about privacy at{" "}
+        <a href={`mailto:${COMPANY.publicEmail}`}>{COMPANY.publicEmail}</a>. Company number, registered office and
+        licence details are not shown on this draft until they are approved for publication.
       </p>
-      <p style={{ fontFamily: '"Nunito", sans-serif', color: "rgba(255,255,255,0.55)", lineHeight: 1.7, marginBottom: "16px" }}>
-        Tellinex Limited collects interest-registration and enquiry details you submit (name, email, phone, parish, and optional comments) so we can contact you about future service. This is not a live customer account and not a contract.
+
+      <h2>What we collect</h2>
+      <p>
+        Only what you submit in our forms: interest registrations, address registrations, enquiries, status-update
+        requests and feedback. Depending on the form, that is your name, email, phone, parish, community or address,
+        property type, the service you are interested in, and anything you write in free-text fields.
       </p>
-      <p style={{ fontFamily: '"Nunito", sans-serif', color: "rgba(255,255,255,0.55)", lineHeight: 1.7, marginBottom: "16px" }}>
-        Public forms go through a Turnstile-protected gateway. The browser does not insert rows directly into Tellinex databases. Chat messages may be processed by an AI assistant after you acknowledge that disclosure. Quote extraction from chat is not persisted as a customer record by the public website.
+      <p>
+        Submitting a form does not create a customer account, a contract or a service order.
       </p>
-      <p style={{ fontFamily: '"Nunito", sans-serif', color: "rgba(255,255,255,0.55)", lineHeight: 1.7, marginBottom: "16px" }}>
-        Processors used by this website: Cloudflare (hosting and the Turnstile security check), Supabase (storage of submitted form details, hosted in the United States), and Anthropic (processing of AI chat messages, hosted in the United States). Submitting a form or using the chat therefore transfers that information outside Jamaica. This website does not set analytics or advertising cookies in this build; if analytics are added, this notice must be updated first.
+
+      <h2>How forms are protected</h2>
+      <p>
+        Every public form passes a Cloudflare Turnstile security check and is sent to a server-side gateway. Your
+        browser never writes directly to Tellinex databases.
       </p>
-      <p style={{ fontFamily: '"Nunito", sans-serif', color: "rgba(255,255,255,0.55)", lineHeight: 1.7, marginBottom: "16px" }}>
-        Under the Jamaican Data Protection Act, 2020 you may request access to, correction of, or deletion of the details you submitted. Retention periods are not yet approved for this draft; until then, requests are handled individually. Send privacy requests to info@tellinex.com.
+
+      <h2>The website assistant</h2>
+      <p>
+        If you choose to use the chat assistant, your messages are processed by an AI service after you acknowledge
+        that disclosure. The assistant is not an authority on coverage, pricing, dates or service status, and the
+        public website does not save quotes from chat as customer records.
       </p>
-      <p style={{ fontFamily: '"Nunito", sans-serif', color: "rgba(255,255,255,0.55)", lineHeight: 1.7, marginBottom: "16px" }}>
-        We do not publish a company number, registered office, or licence number on this page because those details are not approved for this draft.
+
+      <h2>Who processes your details</h2>
+      <ul>
+        <li>Cloudflare: website hosting and the Turnstile security check.</li>
+        <li>Supabase: storage of submitted form details, hosted in the United States.</li>
+        <li>Anthropic: processing of chat messages, hosted in the United States.</li>
+      </ul>
+      <p>
+        Submitting a form or using the chat therefore transfers that information outside Jamaica. Fonts are served
+        from this website, so viewing pages does not send your address to a font provider.
       </p>
-      <p style={{ fontFamily: '"Nunito", sans-serif', color: "rgba(255,255,255,0.4)", fontSize: "0.85rem" }}>
-        This draft is not legal advice and is not an approved privacy policy.
+
+      <h2>Cookies and analytics</h2>
+      <p>
+        This website does not set analytics or advertising cookies in this build. If analytics are added, this notice
+        will be updated first.
       </p>
-      <LegalNoticeLinks />
-    </div>
+
+      <h2>Your rights</h2>
+      <p>
+        Under the Jamaican Data Protection Act, 2020 you may ask for access to, correction of, or deletion of the
+        details you submitted. Email <a href={`mailto:${COMPANY.publicEmail}`}>{COMPANY.publicEmail}</a>.
+      </p>
+
+      <h2>How long we keep details</h2>
+      <p>
+        Retention periods have not yet been approved for this draft. Until they are, deletion and access requests are
+        handled individually.
+      </p>
+    </LegalPage>
   );
 }

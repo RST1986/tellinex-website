@@ -1,28 +1,44 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, Link, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
-import { gsap } from "gsap";
-import SpaceBackground from "./SpaceBackground";
 import AIChatWidget from "./AIChatWidget";
 import { Button } from "./ui/button";
+import { COMPANY } from "../content/commercialFacts";
+import { metaFor, SITE_ORIGIN } from "../content/site";
+import { useRevealSafe } from "../lib/useRevealSafe";
 
+/** Full route list (footer + mobile). Desktop shows the primary subset. */
 const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
-  { to: "/about", label: "About" },
-  { to: "/register", label: "Register Interest" },
-  { to: "/availability", label: "Availability" },
-  { to: "/status", label: "Status" },
-  { to: "/contact", label: "Contact" },
-  { to: "/reviews", label: "Reviews" },
+  { to: "/", label: "Home", primary: false },
+  { to: "/services", label: "Services", primary: true },
+  { to: "/about", label: "About", primary: true },
+  { to: "/availability", label: "Availability", primary: true },
+  { to: "/status", label: "Status", primary: false },
+  { to: "/contact", label: "Contact", primary: true },
+  { to: "/register", label: "Register interest", primary: false },
+  { to: "/reviews", label: "Early feedback", primary: false },
 ];
 
-const FOOTER_HEADING_CLASS = "mb-3 [font-family:var(--tlx-font-display)] text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-[var(--tlx-primary)]";
-const FOOTER_LINK_CLASS = "block py-[3px] [font-family:var(--tlx-font-sans)] text-[0.8rem] text-[var(--tlx-text-soft)] no-underline transition-colors hover:text-[var(--tlx-text)]";
+const FOOTER_HEADING_CLASS = "mb-4 mt-0 [font-family:var(--tlx-font-display)] text-[0.78rem] font-bold uppercase tracking-[0.14em] text-[var(--tlx-night-text)]";
+const FOOTER_LINK_CLASS = "block py-1.5 [font-family:var(--tlx-font-sans)] text-[0.95rem] text-[var(--tlx-paper)] no-underline opacity-90 transition-opacity hover:opacity-100 hover:underline";
+
+function useRouteHead(pathname: string) {
+  useEffect(() => {
+    const meta = metaFor(pathname);
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", `${SITE_ORIGIN}${meta.path === "/" ? "/" : meta.path}`);
+  }, [pathname]);
+}
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+
+  useRouteHead(location.pathname);
 
   // Close mobile menu on route change + scroll to top
   useEffect(() => {
@@ -30,38 +46,63 @@ export default function Layout() {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
-  return (
-    <div className="relative min-h-screen w-full bg-[var(--tlx-bg)]">
-      <SpaceBackground />
+  useRevealSafe(".reveal-safe", location.pathname);
 
-      {/* ─── NAVBAR ─── */}
-      <nav
-        aria-label="Primary"
-        className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--tlx-border)] bg-[var(--tlx-bg-nav)] [backdrop-filter:blur(16px)]"
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  return (
+    <div className="relative flex min-h-screen w-full flex-col bg-[var(--tlx-bg)] text-[var(--tlx-ink)] [font-family:var(--tlx-font-sans)]">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+
+      {/* ─── HEADER ─── */}
+      <header
+        className={`sticky top-0 z-50 bg-[var(--tlx-bg-nav)] [backdrop-filter:saturate(1.4)_blur(14px)] transition-shadow ${
+          scrolled || menuOpen ? "shadow-[0_1px_0_var(--tlx-line)]" : ""
+        }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex-shrink-0">
+        <nav aria-label="Primary" className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8">
+          <Link to="/" className="flex shrink-0 items-center rounded-lg" aria-label="Tellinex home">
             <img
-              src="/Logo.svg"
+              src="/brand/tellinex-logo-ink.svg"
               alt="Tellinex"
-              className="h-[clamp(2rem,4vw,2.8rem)] [filter:drop-shadow(0_0_10px_var(--tlx-glow-primary))]"
+              width={134}
+              height={32}
+              className="h-8 w-auto [filter:drop-shadow(0_0_10px_var(--tlx-glow-primary))]"
             />
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1">
-            {NAV.map((n) => {
+          <div className="hidden items-center gap-1 lg:flex">
+            {NAV.filter((n) => n.primary).map((n) => {
               const active = location.pathname === n.to;
               return (
                 <Link
                   key={n.to}
                   to={n.to}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-[4px] border-b-2 px-[14px] py-[6px] [font-family:var(--tlx-font-sans)] text-[0.82rem] tracking-[0.05em] no-underline transition-all ${
+                  className={`rounded-full px-4 py-2 [font-family:var(--tlx-font-sans)] text-[0.95rem] font-semibold no-underline transition-colors ${
                     active
-                      ? "border-[var(--tlx-primary)] bg-[var(--tlx-surface-2)] text-[var(--tlx-primary)]"
-                      : "border-transparent text-[var(--tlx-text-muted)] hover:text-[var(--tlx-text)]"
+                      ? "bg-[var(--tlx-surface-2)] text-[var(--tlx-ink)]"
+                      : "text-[var(--tlx-text-muted)] hover:text-[var(--tlx-ink)]"
                   }`}
                 >
                   {n.label}
@@ -70,92 +111,97 @@ export default function Layout() {
             })}
           </div>
 
-          {/* CTA button desktop */}
-          <Link
-            to="/register"
-            className="hidden rounded-[5px] bg-[var(--tlx-accent)] px-5 py-2 [font-family:var(--tlx-font-display)] text-xs font-bold uppercase tracking-[0.1em] text-[var(--tlx-primary-contrast)] no-underline shadow-[0_0_14px_var(--tlx-glow-accent)] transition-[transform,box-shadow] md:block"
-            onMouseEnter={(e) => {
-              gsap.to(e.currentTarget, { scale: 1.05, boxShadow: "0 0 24px rgba(163,230,53,0.5)", duration: 0.2 });
-            }}
-            onMouseLeave={(e) => {
-              gsap.to(e.currentTarget, { scale: 1, boxShadow: "0 0 14px rgba(163,230,53,0.3)", duration: 0.2 });
-            }}
-          >
-            Get Connected
-          </Link>
-
-          {/* Mobile hamburger */}
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="md:hidden text-[var(--tlx-text)] hover:bg-transparent hover:text-[var(--tlx-text)]"
-            aria-label={menuOpen ? "Close primary navigation" : "Open primary navigation"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-primary-navigation"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
-          </Button>
-        </div>
-
-        {/* Mobile menu */}
-        {menuOpen && (
-          <div
-            id="mobile-primary-navigation"
-            className="border-t border-[var(--tlx-border-medium)] bg-[var(--tlx-bg-overlay)] p-4 md:hidden"
-          >
-            {NAV.map((n) => {
-              const active = location.pathname === n.to;
-              return (
-                <Link
-                  key={n.to}
-                  to={n.to}
-                  aria-current={active ? "page" : undefined}
-                  className={`block rounded-[6px] px-4 py-3 [font-family:var(--tlx-font-sans)] text-[0.95rem] no-underline ${
-                    active
-                      ? "bg-[var(--tlx-surface-2)] text-[var(--tlx-primary)]"
-                      : "text-[var(--tlx-text-emphasis-muted)]"
-                  }`}
-                >
-                  {n.label}
-                </Link>
-              );
-            })}
+          <div className="flex items-center gap-2">
             <Link
               to="/register"
-              className="mt-3 block rounded-[6px] bg-[var(--tlx-accent)] p-3 text-center [font-family:var(--tlx-font-display)] text-[0.85rem] font-bold text-[var(--tlx-primary-contrast)] no-underline"
+              className="hidden min-h-11 items-center rounded-full bg-[var(--tlx-accent)] px-5 [font-family:var(--tlx-font-display)] text-[0.95rem] font-bold text-[var(--tlx-primary-contrast)] no-underline transition-transform active:scale-[0.98] sm:inline-flex"
             >
-              GET CONNECTED
+              Register interest
             </Link>
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-11 rounded-full text-[var(--tlx-ink)] hover:bg-[var(--tlx-bg-elevated)] hover:text-[var(--tlx-ink)] lg:hidden"
+              aria-label={menuOpen ? "Close primary navigation" : "Open primary navigation"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-primary-navigation"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            </Button>
           </div>
-        )}
-      </nav>
+        </nav>
+
+      </header>
+
+      {/* Mobile menu (outside the header: its backdrop-filter would trap position:fixed) */}
+      {menuOpen && (
+        <div
+          id="mobile-primary-navigation"
+          className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-[var(--tlx-bg-overlay)] px-5 pb-10 pt-4 lg:hidden"
+        >
+          <ul className="m-0 list-none p-0">
+            {NAV.map((n) => {
+              const active = location.pathname === n.to;
+              return (
+                <li key={n.to} className="border-b border-[var(--tlx-line)]">
+                  <Link
+                    to={n.to}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => {
+                      setMenuOpen(false);
+                    }}
+                    className={`flex min-h-14 items-center [font-family:var(--tlx-font-display)] text-[1.35rem] font-bold tracking-[-0.01em] no-underline ${
+                      active ? "text-[var(--tlx-primary)]" : "text-[var(--tlx-ink)]"
+                    }`}
+                  >
+                    {n.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link
+            to="/register"
+            className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-[var(--tlx-accent)] [font-family:var(--tlx-font-display)] text-[1rem] font-bold text-[var(--tlx-primary-contrast)] no-underline"
+          >
+            Register interest
+          </Link>
+          <p className="mt-4 text-center text-[0.9rem] text-[var(--tlx-text-muted)]">
+            Pre-launch · registering interest is free and not a contract
+          </p>
+        </div>
+      )}
 
       {/* ─── PAGE CONTENT ─── */}
-      <main className="relative z-10 pt-16">
+      <main id="main" tabIndex={-1} className="relative z-10 flex-1 outline-none">
         <Outlet />
       </main>
 
       {/* ─── FOOTER ─── */}
-      <footer className="relative z-10 border-t border-[var(--tlx-border)] bg-[var(--tlx-bg-elevated)] [backdrop-filter:blur(12px)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            {/* Brand */}
+      <footer className="relative z-10 bg-[var(--tlx-night)] text-[var(--tlx-paper)]">
+        <div className="mx-auto w-full max-w-[1200px] px-5 pb-10 pt-16 sm:px-8">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
               <img
-                src="/Logo.svg"
+                src="/brand/tellinex-logo-white.svg"
                 alt="Tellinex"
-                className="mb-3 h-[2.2rem] [filter:drop-shadow(0_0_8px_var(--tlx-glow-primary-soft))]"
+                width={130}
+                height={33}
+                loading="lazy"
+                className="mb-5 h-8 w-auto [filter:drop-shadow(0_0_8px_var(--tlx-glow-primary-soft))]"
               />
-              <p className="[font-family:var(--tlx-font-sans)] text-[0.8rem] leading-[1.6] text-[var(--tlx-text-faint)]">
-                Building resilient digital infrastructure in Jamaica. Network design principle: underground-first fibre. Not a live national service.
+              <p className="m-0 max-w-[320px] text-[0.95rem] leading-relaxed text-[var(--tlx-night-text)]">
+                A Jamaican company building underground-first fibre and digital infrastructure. Pre-launch: no live
+                service yet.
               </p>
+              <div className="mt-6 h-[3px] w-14 rounded-full [background:linear-gradient(90deg,var(--tlx-primary),var(--tlx-accent))] [box-shadow:0_0_8px_var(--tlx-glow-accent-soft)]" />
             </div>
 
-            {/* Quick links */}
             <nav aria-label="Footer navigation">
-              <h4 className={FOOTER_HEADING_CLASS}>Navigation</h4>
+              <h2 className={FOOTER_HEADING_CLASS}>Explore</h2>
               {NAV.map((n) => (
                 <Link
                   key={n.to}
@@ -168,37 +214,38 @@ export default function Layout() {
               ))}
             </nav>
 
-            {/* Services */}
             <div>
-              <h4 className={FOOTER_HEADING_CLASS}>Services</h4>
-              {["Residential Fibre", "Business Fibre", "Enterprise Solutions", "Wholesale & Backhaul"].map((s) => (
+              <h2 className={FOOTER_HEADING_CLASS}>Planned services</h2>
+              {["Residential fibre", "Business fibre", "Enterprise", "Wholesale & backhaul"].map((s) => (
                 <Link key={s} to="/services" className={FOOTER_LINK_CLASS}>
                   {s}
                 </Link>
               ))}
             </div>
 
-            {/* Contact */}
             <div>
-              <h4 className={FOOTER_HEADING_CLASS}>Contact</h4>
-              <p className="[font-family:var(--tlx-font-sans)] text-[0.8rem] leading-[1.8] text-[var(--tlx-text-soft)]">
-                info@tellinex.com<br />
-                Kingston, Jamaica<br />
-                tellinex.com
-              </p>
+              <h2 className={FOOTER_HEADING_CLASS}>Contact</h2>
+              <a href={`mailto:${COMPANY.publicEmail}`} className={FOOTER_LINK_CLASS}>
+                {COMPANY.publicEmail}
+              </a>
+              <a href={`mailto:${COMPANY.enterpriseEmail}`} className={FOOTER_LINK_CLASS}>
+                {COMPANY.enterpriseEmail}
+              </a>
+              <p className="m-0 py-1.5 text-[0.95rem] text-[var(--tlx-night-text)]">{COMPANY.hqCity}</p>
             </div>
           </div>
 
-          {/* Bottom bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--tlx-border-soft)] pt-5">
-            <p className="[font-family:var(--tlx-font-sans)] text-[0.65rem] uppercase tracking-[0.12em] text-[var(--tlx-text-ghost)]">
-              © 2026 Tellinex Limited · BUILDING_NETWORK
-            </p>
-            <div className="flex gap-4">
-              <Link to="/privacy" className="[font-family:var(--tlx-font-sans)] text-xs text-[var(--tlx-text-caption)] no-underline">Privacy (draft)</Link>
-              <Link to="/terms" className="[font-family:var(--tlx-font-sans)] text-xs text-[var(--tlx-text-caption)] no-underline">Terms (draft)</Link>
+          <div className="mt-14 flex flex-col gap-3 border-t border-[var(--tlx-night-2)] pt-6 text-[0.88rem] text-[var(--tlx-night-text)] sm:flex-row sm:items-center sm:justify-between">
+            <p className="m-0">© 2026 {COMPANY.legalName}</p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Link to="/privacy" className="text-[var(--tlx-paper)] no-underline hover:underline">
+                Privacy (draft)
+              </Link>
+              <Link to="/terms" className="text-[var(--tlx-paper)] no-underline hover:underline">
+                Terms (draft)
+              </Link>
+              <span>Legal pages are drafts under legal review</span>
             </div>
-            <div className="h-[3px] w-12 rounded-[2px] [background:linear-gradient(90deg,var(--tlx-primary),var(--tlx-accent))] [box-shadow:0_0_8px_var(--tlx-glow-accent-soft)]" />
           </div>
         </div>
       </footer>

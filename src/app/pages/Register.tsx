@@ -169,7 +169,7 @@ export default function Register() {
                 </Select>
               </Field>
               <Field id="reg-community" label="Neighbourhood">
-                <TextInput id="reg-community" value={form.community} onChange={(e) => updateField("community", e.target.value)} maxLength={200} placeholder="e.g. New Kingston" />
+                <TextInput id="reg-community" value={form.community} onChange={(e) => updateField("community", e.target.value)} maxLength={200} placeholder="Your neighbourhood" />
               </Field>
               <Field id="reg-type" label="For" required>
                 <Select id="reg-type" value={form.type} onChange={(e) => updateField("type", e.target.value)} required>

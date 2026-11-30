@@ -3,7 +3,7 @@
  * Commercial truth (launch state, coverage, prices, SLAs) stays in commercialFacts.ts.
  * Nothing here may assert live service, coverage, prices or dates.
  */
-import { COMPANY, SEO } from "./commercialFacts";
+import { BUILD_LEDGER, COMPANY, SEO } from "./commercialFacts";
 
 export type RouteMeta = {
   path: string;
@@ -53,6 +53,16 @@ export const ROUTES: RouteMeta[] = [
     description:
       "Talk to Tellinex about residential, business, enterprise, wholesale or government connectivity in Jamaica.",
   },
+  ...(BUILD_LEDGER.public
+    ? [
+        {
+          path: "/build",
+          title: "Build log — Tellinex",
+          description:
+            "Approved, aggregate figures for the Tellinex underground fibre build in Jamaica: duct laid, chambers installed, premises passed.",
+        },
+      ]
+    : []),
   {
     path: "/reviews",
     title: "Early feedback — Tellinex",

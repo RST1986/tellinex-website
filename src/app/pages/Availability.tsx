@@ -1,13 +1,8 @@
-import {
-  useCallback,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-} from "react";
-import { CheckCircle, MapPin, Radio, Send } from "lucide-react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
 import TurnstileWidget, { type TurnstileWidgetHandle } from "../components/TurnstileWidget";
-import LegalNoticeLinks from "../components/LegalNoticeLinks";
+import FormPage, { FormCard } from "../components/site/FormPage";
+import { Field, FormError, FormNote, FormSuccess, Select, SubmitButton, TextArea, TextInput } from "../components/site/ui";
+import { PILOT_CORRIDOR } from "../content/commercialFacts";
 import { submitPublicForm } from "../lib/publicForms";
 
 const PARISHES = [
@@ -114,70 +109,79 @@ export default function Availability() {
     }
   }
 
-  const inputStyle: CSSProperties = {
-    width: "100%",
-    padding: "11px 14px",
-    background: "rgba(0,199,177,0.05)",
-    border: "1px solid rgba(0,199,177,0.25)",
-    borderRadius: "6px",
-    color: "#fff",
-    fontFamily: '"Nunito", sans-serif',
-    fontSize: "0.88rem",
-    outline: "none",
-  };
-  const labelStyle: CSSProperties = {
-    display: "block",
-    fontFamily: '"Nunito", sans-serif',
-    fontSize: "0.78rem",
-    color: "rgba(255,255,255,0.55)",
-    marginBottom: "6px",
-  };
-
   return (
-    <div className="px-4 sm:px-6 py-20 max-w-3xl mx-auto">
-      <div className="text-center mb-12">
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: "14px" }}><Radio size={26} color="#A3E635" /></div>
-        <h1 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: "clamp(2rem, 5vw, 3rem)", color: "#fff", marginBottom: "12px" }}>
-          Check Future Availability
-        </h1>
-        <p style={{ fontFamily: '"Nunito", sans-serif', color: "rgba(255,255,255,0.5)", maxWidth: "580px", margin: "0 auto" }}>
-          Register a service address so Tellinex can assess demand and notify you if planning reaches your area. This is not a live coverage check, not a contract, and not an installation booking.
-        </p>
-      </div>
+    <FormPage
+      eyebrow="Future availability"
+      title="Is Tellinex coming to your address?"
+      lead={`Register a service address and we'll assess demand and tell you if planning reaches your area. ${PILOT_CORRIDOR.value}`}
+      points={[
+        "This is not a live coverage check",
+        "Not a contract and not an installation booking",
+        "We use your details only for availability updates",
+      ]}
+    >
+      {submitted ? (
+        <FormSuccess eyebrow="Address registered" title="Thanks. Your address is in our planning review.">
+          We will use the contact details you supplied for relevant availability updates only.
+        </FormSuccess>
+      ) : (
+        <FormCard>
+          <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+            <Field id="avail-address" label="Service address" required hint="Street, community and any landmark that helps us find it.">
+              <TextArea id="avail-address" autoComplete="street-address" value={form.address} onChange={(e) => update("address", e.target.value)} required minLength={5} maxLength={500} rows={2} aria-describedby="avail-address-hint" />
+            </Field>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field id="avail-parish" label="Parish" required>
+                <Select id="avail-parish" value={form.parish} onChange={(e) => update("parish", e.target.value)} required>
+                  <option value="" disabled>Select parish</option>
+                  {PARISHES.map((parish) => <option key={parish} value={parish}>{parish}</option>)}
+                </Select>
+              </Field>
+              <Field id="avail-property-type" label="Property type" required>
+                <Select id="avail-property-type" value={form.propertyType} onChange={(e) => update("propertyType", e.target.value)} required>
+                  <option value="" disabled>Select type</option>
+                  <option value="house">House</option>
+                  <option value="apartment">Apartment</option>
+                  <option value="business">Business</option>
+                  <option value="hotel">Hotel</option>
+                  <option value="other">Other</option>
+                </Select>
+              </Field>
+              <Field id="avail-interest" label="Service" required>
+                <Select id="avail-interest" value={form.interest} onChange={(e) => update("interest", e.target.value)} required>
+                  <option value="" disabled>Select service</option>
+                  <option value="residential">Home</option>
+                  <option value="business">Business</option>
+                  <option value="both">Both</option>
+                </Select>
+              </Field>
+              <Field id="avail-full-name" label="Full name" required>
+                <TextInput id="avail-full-name" autoComplete="name" value={form.fullName} onChange={(e) => update("fullName", e.target.value)} required maxLength={120} />
+              </Field>
+              <Field id="avail-email" label="Email" hint="Email or phone, at least one.">
+                <TextInput id="avail-email" autoComplete="email" inputMode="email" type="email" value={form.email} onChange={(e) => update("email", e.target.value)} maxLength={254} aria-describedby="avail-email-hint" />
+              </Field>
+              <Field id="avail-phone" label="Phone">
+                <TextInput id="avail-phone" autoComplete="tel" inputMode="tel" type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} maxLength={25} placeholder="+1 876 …" />
+              </Field>
+            </div>
 
-      <div style={{ background: "rgba(0,199,177,0.03)", border: "1px solid rgba(0,199,177,0.18)", borderRadius: "10px", padding: "32px", backdropFilter: "blur(8px)" }}>
-        {submitted && (
-          <div role="status" style={{ display: "flex", gap: "10px", alignItems: "flex-start", padding: "14px", marginBottom: "20px", borderRadius: "6px", background: "rgba(163,230,53,0.08)", border: "1px solid rgba(163,230,53,0.25)", color: "#d9ff9a" }}>
-            <CheckCircle size={20} />
-            <span>Your address was registered for planning review. We will use the contact details supplied for relevant availability updates.</span>
-          </div>
-        )}
+            <TurnstileWidget
+              ref={turnstileRef}
+              action="pre_registration"
+              onTokenChange={handleTurnstileToken}
+              onUnavailable={handleTurnstileUnavailable}
+            />
 
-        <form onSubmit={submit}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            <div><label htmlFor="avail-full-name" style={labelStyle}>Full name *</label><input id="avail-full-name" value={form.fullName} onChange={(e) => update("fullName", e.target.value)} required maxLength={120} style={inputStyle} /></div>
-            <div><label htmlFor="avail-parish" style={labelStyle}>Parish *</label><select id="avail-parish" value={form.parish} onChange={(e) => update("parish", e.target.value)} required style={{ ...inputStyle, appearance: "none" }}><option value="" disabled>Select parish</option>{PARISHES.map((parish) => <option key={parish} value={parish}>{parish}</option>)}</select></div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            <div><label htmlFor="avail-email" style={labelStyle}>Email</label><input id="avail-email" value={form.email} onChange={(e) => update("email", e.target.value)} type="email" maxLength={254} style={inputStyle} /></div>
-            <div><label htmlFor="avail-phone" style={labelStyle}>Phone</label><input id="avail-phone" value={form.phone} onChange={(e) => update("phone", e.target.value)} type="tel" maxLength={25} style={inputStyle} /></div>
-          </div>
-          <div className="mb-4"><label htmlFor="avail-address" style={labelStyle}><MapPin size={12} style={{ display: "inline", marginRight: "4px" }} />Service address *</label><textarea id="avail-address" value={form.address} onChange={(e) => update("address", e.target.value)} required minLength={5} maxLength={500} rows={3} style={{ ...inputStyle, resize: "vertical" }} /></div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-            <div><label htmlFor="avail-property-type" style={labelStyle}>Property type *</label><select id="avail-property-type" value={form.propertyType} onChange={(e) => update("propertyType", e.target.value)} required style={{ ...inputStyle, appearance: "none" }}><option value="" disabled>Select type</option><option value="house">House</option><option value="apartment">Apartment</option><option value="business">Business</option><option value="hotel">Hotel</option><option value="other">Other</option></select></div>
-            <div><label htmlFor="avail-interest" style={labelStyle}>Interest *</label><select id="avail-interest" value={form.interest} onChange={(e) => update("interest", e.target.value)} required style={{ ...inputStyle, appearance: "none" }}><option value="" disabled>Select service</option><option value="residential">Residential</option><option value="business">Business</option><option value="both">Both</option></select></div>
-          </div>
+            <div role="alert">{submitError && <FormError message={submitError} />}</div>
 
-          <TurnstileWidget ref={turnstileRef} action="pre_registration" onTokenChange={handleTurnstileToken} onUnavailable={handleTurnstileUnavailable} />
-
-          {submitError && <p role="alert" aria-live="polite" style={{ color: "#ff8a8a", fontFamily: '"Nunito", sans-serif', fontSize: "0.82rem", marginBottom: "14px" }}>{submitError}</p>}
-
-          <button type="submit" disabled={submitting || !turnstileToken} style={{ width: "100%", padding: "14px", border: "none", borderRadius: "6px", background: "#A3E635", color: "#040d14", fontFamily: '"Poppins", sans-serif', fontWeight: 700, cursor: submitting || !turnstileToken ? "not-allowed" : "pointer", opacity: submitting || !turnstileToken ? 0.65 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
-            <Send size={16} /> {submitting ? "REGISTERING…" : "REGISTER ADDRESS"}
-          </button>
-        </form>
-      </div>
-      <LegalNoticeLinks />
-    </div>
+            <SubmitButton busy={submitting} disabled={!turnstileToken} busyLabel="Registering…">
+              Register this address
+            </SubmitButton>
+            <FormNote>Not a coverage check, a contract or an installation booking.</FormNote>
+          </form>
+        </FormCard>
+      )}
+    </FormPage>
   );
 }

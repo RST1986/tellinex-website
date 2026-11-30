@@ -1,13 +1,7 @@
-import {
-  useCallback,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-} from "react";
-import { Bell, CheckCircle, Send, ShieldCheck } from "lucide-react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
 import TurnstileWidget, { type TurnstileWidgetHandle } from "../components/TurnstileWidget";
-import LegalNoticeLinks from "../components/LegalNoticeLinks";
+import FormPage, { FormCard } from "../components/site/FormPage";
+import { Field, FormError, FormNote, FormSuccess, Select, SubmitButton, TextInput } from "../components/site/ui";
 import { submitPublicForm } from "../lib/publicForms";
 
 const PARISHES = [
@@ -77,78 +71,60 @@ export default function Status() {
     }
   }
 
-  const inputStyle: CSSProperties = {
-    width: "100%",
-    padding: "11px 14px",
-    background: "rgba(0,199,177,0.05)",
-    border: "1px solid rgba(0,199,177,0.25)",
-    borderRadius: "6px",
-    color: "#fff",
-    fontFamily: '"Nunito", sans-serif',
-    fontSize: "0.88rem",
-    outline: "none",
-  };
-  const labelStyle: CSSProperties = {
-    display: "block",
-    fontFamily: '"Nunito", sans-serif',
-    fontSize: "0.78rem",
-    color: "rgba(255,255,255,0.55)",
-    marginBottom: "6px",
-  };
-
   return (
-    <div className="px-4 sm:px-6 py-20 max-w-3xl mx-auto">
-      <div className="text-center mb-12">
-        <div style={{ display: "flex", justifyContent: "center", gap: "10px", marginBottom: "14px" }}><Bell size={25} color="#00C7B1" /><ShieldCheck size={25} color="#A3E635" /></div>
-        <h1 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: "clamp(2rem, 5vw, 3rem)", color: "#fff", marginBottom: "12px" }}>
-          Network Status Notifications
-        </h1>
-        <p style={{ fontFamily: '"Nunito", sans-serif', color: "rgba(255,255,255,0.5)", maxWidth: "580px", margin: "0 auto" }}>
-          Request notifications about future service-status updates. This is not a national live status feed and not a service-level commitment.
-        </p>
-      </div>
-
-      <div style={{ background: "rgba(0,199,177,0.03)", border: "1px solid rgba(0,199,177,0.18)", borderRadius: "10px", padding: "32px", backdropFilter: "blur(8px)" }}>
-        {submitted && (
-          <div role="status" style={{ display: "flex", gap: "10px", alignItems: "flex-start", padding: "14px", marginBottom: "20px", borderRadius: "6px", background: "rgba(163,230,53,0.08)", border: "1px solid rgba(163,230,53,0.25)", color: "#d9ff9a" }}>
-            <CheckCircle size={20} />
-            <span>Your notification request was recorded. Email notifications are not live yet, so no confirmation message is sent at this stage. To remove your address, email info@tellinex.com.</span>
-          </div>
-        )}
-
-        <form onSubmit={submit}>
-          <div className="mb-4">
-            <label style={labelStyle}>Email *</label>
-            <input value={email} onChange={(event) => { setEmail(event.target.value); if (submitted) setSubmitted(false); }} type="email" required maxLength={254} placeholder="you@example.com" style={inputStyle} />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-            <div>
-              <label style={labelStyle}>Minimum event level</label>
-              <select value={severity} onChange={(event) => setSeverity(event.target.value)} style={{ ...inputStyle, appearance: "none" }}>
-                <option value="">All status updates</option>
-                <option value="planned">Planned maintenance and above</option>
-                <option value="degraded">Degraded service and outages</option>
-                <option value="outage">Outages only</option>
-              </select>
+    <FormPage
+      eyebrow="Status updates"
+      title="Get network status updates by email."
+      lead="Ask to be told about future service status: planned works, degraded service and outages, filtered by parish."
+      points={[
+        "This is not a live status feed",
+        "Not a service-level commitment",
+        "Email notifications are not live yet",
+      ]}
+    >
+      {submitted ? (
+        <FormSuccess eyebrow="Request recorded" title="Thanks. Your request is recorded.">
+          Your notification request was recorded. Email notifications are not live yet, so no confirmation message is
+          sent at this stage. To remove your address, email info@tellinex.com.
+        </FormSuccess>
+      ) : (
+        <FormCard>
+          <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+            <Field id="status-email" label="Email" required>
+              <TextInput id="status-email" autoComplete="email" inputMode="email" value={email} onChange={(event) => { setEmail(event.target.value); if (submitted) setSubmitted(false); }} type="email" required maxLength={254} placeholder="you@example.com" />
+            </Field>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field id="status-severity" label="Tell me about">
+                <Select id="status-severity" value={severity} onChange={(event) => setSeverity(event.target.value)}>
+                  <option value="">All status updates</option>
+                  <option value="planned">Planned works and above</option>
+                  <option value="degraded">Degraded service and outages</option>
+                  <option value="outage">Outages only</option>
+                </Select>
+              </Field>
+              <Field id="status-parish" label="Parish">
+                <Select id="status-parish" value={parish} onChange={(event) => setParish(event.target.value)}>
+                  {PARISHES.map((item) => <option key={item || "all"} value={item}>{item || "All parishes"}</option>)}
+                </Select>
+              </Field>
             </div>
-            <div>
-              <label style={labelStyle}>Parish filter</label>
-              <select value={parish} onChange={(event) => setParish(event.target.value)} style={{ ...inputStyle, appearance: "none" }}>
-                {PARISHES.map((item) => <option key={item || "all"} value={item}>{item || "All parishes"}</option>)}
-              </select>
-            </div>
-          </div>
 
-          <TurnstileWidget ref={turnstileRef} action="status_subscription" onTokenChange={handleTurnstileToken} onUnavailable={handleTurnstileUnavailable} />
+            <TurnstileWidget
+              ref={turnstileRef}
+              action="status_subscription"
+              onTokenChange={handleTurnstileToken}
+              onUnavailable={handleTurnstileUnavailable}
+            />
 
-          {submitError && <p role="alert" aria-live="polite" style={{ color: "#ff8a8a", fontFamily: '"Nunito", sans-serif', fontSize: "0.82rem", marginBottom: "14px" }}>{submitError}</p>}
+            <div role="alert">{submitError && <FormError message={submitError} />}</div>
 
-          <button type="submit" disabled={submitting || !turnstileToken} style={{ width: "100%", padding: "14px", border: "none", borderRadius: "6px", background: "#00C7B1", color: "#040d14", fontFamily: '"Poppins", sans-serif', fontWeight: 700, cursor: submitting || !turnstileToken ? "not-allowed" : "pointer", opacity: submitting || !turnstileToken ? 0.65 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
-            <Send size={16} /> {submitting ? "SUBSCRIBING…" : "SUBSCRIBE"}
-          </button>
-        </form>
-      </div>
-      <LegalNoticeLinks />
-    </div>
+            <SubmitButton busy={submitting} disabled={!turnstileToken} busyLabel="Subscribing…">
+              Ask for updates
+            </SubmitButton>
+            <FormNote>Not a live status feed and not a service-level commitment.</FormNote>
+          </form>
+        </FormCard>
+      )}
+    </FormPage>
   );
 }

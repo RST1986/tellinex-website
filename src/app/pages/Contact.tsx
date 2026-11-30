@@ -1,24 +1,16 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-} from "react";
-import { gsap } from "gsap";
-import { CheckCircle, Clock, Globe, Mail, MapPin, Send } from "lucide-react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
+import { Clock, Mail, MapPin } from "lucide-react";
 import TurnstileWidget, { type TurnstileWidgetHandle } from "../components/TurnstileWidget";
-import LegalNoticeLinks from "../components/LegalNoticeLinks";
+import FormPage, { FormCard } from "../components/site/FormPage";
+import { Field, FormError, FormNote, FormSuccess, Select, SubmitButton, TextArea, TextInput } from "../components/site/ui";
 import { COMPANY } from "../content/commercialFacts";
 import { submitPublicForm } from "../lib/publicForms";
 
 const CONTACTS = [
-  { icon: Mail, label: "General enquiries", value: COMPANY.publicEmail, href: `mailto:${COMPANY.publicEmail}`, color: "#00C7B1" },
-  { icon: Mail, label: "Enterprise and wholesale", value: COMPANY.enterpriseEmail, href: `mailto:${COMPANY.enterpriseEmail}`, color: "#A3E635" },
-  { icon: MapPin, label: "Location", value: COMPANY.hqCity, href: null, color: "#00C7B1" },
-  { icon: Globe, label: "Website", value: "tellinex.com", href: COMPANY.website, color: "#A3E635" },
-  { icon: Clock, label: "Response target", value: "We aim to review enquiries within one working day", href: null, color: "#00C7B1" },
+  { icon: Mail, label: "General enquiries", value: COMPANY.publicEmail, href: `mailto:${COMPANY.publicEmail}` },
+  { icon: Mail, label: "Enterprise and wholesale", value: COMPANY.enterpriseEmail, href: `mailto:${COMPANY.enterpriseEmail}` },
+  { icon: MapPin, label: "Based in", value: COMPANY.hqCity, href: null },
+  { icon: Clock, label: "Response target", value: "We aim to review enquiries within one working day", href: null },
 ];
 
 const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
@@ -42,14 +34,6 @@ export default function Contact() {
   const [submitError, setSubmitError] = useState("");
   const turnstileRef = useRef<TurnstileWidgetHandle>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".ct-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" });
-      gsap.fromTo(".ct-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power3.out", delay: 0.3 });
-      gsap.fromTo(".ct-form", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: 0.5 });
-    });
-    return () => ctx.revert();
-  }, []);
 
   const handleTurnstileToken = useCallback((token: string | null) => {
     setTurnstileToken(token);
@@ -127,114 +111,101 @@ export default function Contact() {
     }
   }
 
-  const inputStyle: CSSProperties = {
-    width: "100%",
-    padding: "10px 14px",
-    background: "rgba(0,199,177,0.05)",
-    border: "1px solid rgba(0,199,177,0.25)",
-    borderRadius: "6px",
-    color: "#fff",
-    fontFamily: '"Nunito", sans-serif',
-    fontSize: "0.88rem",
-    outline: "none",
-    transition: "border-color 0.2s, box-shadow 0.2s",
-  };
-
-  const labelStyle: CSSProperties = {
-    display: "block",
-    fontFamily: '"Nunito", sans-serif',
-    fontSize: "0.78rem",
-    color: "rgba(255,255,255,0.5)",
-    marginBottom: "6px",
-    letterSpacing: "0.03em",
-  };
-
   const update = (field: keyof typeof INITIAL_FORM, value: string) => {
     setForm((current) => ({ ...current, [field]: value }));
     if (submitted) setSubmitted(false);
   };
 
   return (
-    <div className="px-4 sm:px-6 py-20 max-w-5xl mx-auto">
-      <div className="text-center mb-16 ct-title">
-        <h1 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: "clamp(2rem, 5vw, 3.2rem)", color: "#fff", marginBottom: "12px" }}>
-          Contact
-        </h1>
-        <div style={{ height: "3px", width: "5rem", background: "linear-gradient(90deg, #00C7B1, #A3E635)", borderRadius: "2px", margin: "0 auto 16px", boxShadow: "0 0 12px rgba(0,199,177,0.5)" }} />
-        <p style={{ fontFamily: '"Nunito", sans-serif', fontSize: "1.05rem", color: "rgba(255,255,255,0.5)", maxWidth: "560px", margin: "0 auto" }}>
-          Request information through the protected enquiry gateway. Success is shown only after the server confirms the request.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
-          <h3 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 600, fontSize: "1.1rem", color: "#fff", marginBottom: "16px" }}>
-            Contact Information
-          </h3>
-          <div className="flex flex-col gap-3">
-            {CONTACTS.map((contact) => (
-              <div key={contact.label} className="ct-card flex items-center gap-3" style={{ background: "rgba(0,199,177,0.03)", border: `1px solid ${contact.color}18`, borderRadius: "8px", padding: "16px 20px", backdropFilter: "blur(6px)" }}>
-                <contact.icon size={20} style={{ color: contact.color, flexShrink: 0 }} />
-                <div>
-                  <div style={{ fontFamily: '"Nunito", sans-serif', fontSize: "0.7rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{contact.label}</div>
-                  {contact.href ? (
-                    <a href={contact.href} style={{ fontFamily: '"Nunito", sans-serif', fontSize: "0.92rem", color: "#fff", fontWeight: 600, textDecoration: "none" }}>{contact.value}</a>
+    <FormPage
+      eyebrow="Contact"
+      title="Talk to Tellinex."
+      lead="Homes, businesses, enterprise, wholesale, government or partnerships. Tell us what you need and where."
+      points={[
+        "A person reads every enquiry",
+        "Not a contract or an order",
+        "Your details are used only to reply",
+      ]}
+      aside={
+        <ul className="mb-0 mt-10 space-y-5 p-0">
+          {CONTACTS.map(({ icon: Icon, label, value, href }) => (
+            <li key={label} className="flex list-none items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[var(--tlx-white)] shadow-[inset_0_0_0_1px_var(--tlx-line)]">
+                <Icon aria-hidden="true" size={20} strokeWidth={1.9} />
+              </span>
+              <p className="m-0">
+                <span className="block text-[0.85rem] font-semibold text-[var(--tlx-ink-muted)]">{label}</span>
+                <span className="mt-0.5 block text-[1rem] font-semibold">
+                  {href ? (
+                    <a href={href} className="text-[var(--tlx-teal-text)]">
+                      {value}
+                    </a>
                   ) : (
-                    <div style={{ fontFamily: '"Nunito", sans-serif', fontSize: "0.92rem", color: "#fff", fontWeight: 600 }}>{contact.value}</div>
+                    value
                   )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="ct-form" style={{ background: "rgba(0,199,177,0.03)", border: "1px solid rgba(0,199,177,0.18)", borderRadius: "10px", padding: "32px", backdropFilter: "blur(8px)" }}>
-          <h3 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 600, fontSize: "1.1rem", color: "#fff", marginBottom: "20px" }}>
-            Request Information
-          </h3>
-
-          {submitted && (
-            <div role="status" style={{ display: "flex", gap: "10px", alignItems: "flex-start", padding: "14px", marginBottom: "18px", borderRadius: "6px", background: "rgba(163,230,53,0.08)", border: "1px solid rgba(163,230,53,0.25)", color: "#d9ff9a" }}>
-              <CheckCircle size={20} />
-              <span>REQUEST RECEIVED. The gateway confirmed your enquiry. This is not a service activation and not a contract.</span>
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      }
+    >
+      {submitted ? (
+        <FormSuccess eyebrow="REQUEST RECEIVED" title="Thanks. We have your enquiry.">
+          The gateway confirmed your enquiry. This is not a service activation and not a contract. We aim to reply
+          within one working day.
+        </FormSuccess>
+      ) : (
+        <FormCard>
+          <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field id="contact-name" label="Name" required>
+                <TextInput id="contact-name" autoComplete="name" value={form.name} onChange={(e) => update("name", e.target.value)} required maxLength={120} />
+              </Field>
+              <Field id="contact-email" label="Email" required>
+                <TextInput id="contact-email" autoComplete="email" inputMode="email" value={form.email} onChange={(e) => update("email", e.target.value)} type="email" required maxLength={254} />
+              </Field>
+              <Field id="contact-phone" label="Phone">
+                <TextInput id="contact-phone" autoComplete="tel" inputMode="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} type="tel" maxLength={25} />
+              </Field>
+              <Field id="contact-company" label="Company">
+                <TextInput id="contact-company" autoComplete="organization" value={form.company} onChange={(e) => update("company", e.target.value)} maxLength={200} />
+              </Field>
             </div>
-          )}
-
-          <form onSubmit={submit}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div><label htmlFor="contact-name" style={labelStyle}>Name *</label><input id="contact-name" value={form.name} onChange={(e) => update("name", e.target.value)} required maxLength={120} style={inputStyle} /></div>
-              <div><label htmlFor="contact-email" style={labelStyle}>Email *</label><input id="contact-email" value={form.email} onChange={(e) => update("email", e.target.value)} type="email" required maxLength={254} style={inputStyle} /></div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div><label htmlFor="contact-phone" style={labelStyle}>Phone</label><input id="contact-phone" value={form.phone} onChange={(e) => update("phone", e.target.value)} type="tel" maxLength={25} style={inputStyle} /></div>
-              <div><label htmlFor="contact-company" style={labelStyle}>Company</label><input id="contact-company" value={form.company} onChange={(e) => update("company", e.target.value)} maxLength={200} style={inputStyle} /></div>
-            </div>
-            <div className="mb-4">
-              <label htmlFor="contact-enquiry-type" style={labelStyle}>Enquiry type *</label>
-              <select id="contact-enquiry-type" value={form.subject} onChange={(e) => update("subject", e.target.value)} required style={{ ...inputStyle, appearance: "none" }}>
+            <Field id="contact-enquiry-type" label="What is it about?" required>
+              <Select id="contact-enquiry-type" value={form.subject} onChange={(e) => update("subject", e.target.value)} required>
                 <option value="" disabled>Select an enquiry type</option>
                 <option value="residential">Residential service</option>
                 <option value="business">Business service</option>
                 <option value="enterprise">Enterprise or wholesale</option>
                 <option value="government">Government services</option>
                 <option value="partnership">Partnership opportunity</option>
-                <option value="other">Other enquiry</option>
-              </select>
-            </div>
-            <div className="mb-4"><label htmlFor="contact-location" style={labelStyle}>Service location</label><input id="contact-location" value={form.location} onChange={(e) => update("location", e.target.value)} maxLength={500} placeholder="Community, parish or site address" style={inputStyle} /></div>
-            <div className="mb-5"><label htmlFor="contact-requirements" style={labelStyle}>Requirements *</label><textarea id="contact-requirements" value={form.message} onChange={(e) => update("message", e.target.value)} required minLength={5} maxLength={4000} rows={5} style={{ ...inputStyle, resize: "vertical" }} /></div>
+                <option value="other">Something else</option>
+              </Select>
+            </Field>
+            <Field id="contact-location" label="Service location">
+              <TextInput id="contact-location" value={form.location} onChange={(e) => update("location", e.target.value)} maxLength={500} placeholder="Community, parish or site address" />
+            </Field>
+            <Field id="contact-requirements" label="What do you need?" required>
+              <TextArea id="contact-requirements" value={form.message} onChange={(e) => update("message", e.target.value)} required minLength={5} maxLength={4000} rows={5} />
+            </Field>
 
-            <TurnstileWidget ref={turnstileRef} action="quote_request" onTokenChange={handleTurnstileToken} onUnavailable={handleTurnstileUnavailable} />
+            <TurnstileWidget
+              ref={turnstileRef}
+              action="quote_request"
+              onTokenChange={handleTurnstileToken}
+              onUnavailable={handleTurnstileUnavailable}
+            />
 
-            {submitError && <p role="alert" aria-live="polite" style={{ color: "#ff8a8a", fontFamily: '"Nunito", sans-serif', fontSize: "0.82rem", marginBottom: "14px" }}>{submitError}</p>}
+            <div role="alert">{submitError && <FormError message={submitError} />}</div>
 
-            <button type="submit" disabled={submitting || !turnstileToken} style={{ width: "100%", padding: "14px", background: "#A3E635", color: "#040d14", fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: "0.85rem", letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px", border: "none", cursor: submitting || !turnstileToken ? "not-allowed" : "pointer", opacity: submitting || !turnstileToken ? 0.65 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
-              <Send size={16} /> {submitting ? "SENDING…" : "SEND REQUEST"}
-            </button>
+            <SubmitButton busy={submitting} disabled={!turnstileToken}>
+              Send enquiry
+            </SubmitButton>
+            <FormNote>Sending an enquiry is not a contract, an order or service activation.</FormNote>
           </form>
-        </div>
-      </div>
-      <LegalNoticeLinks />
-    </div>
+        </FormCard>
+      )}
+    </FormPage>
   );
 }

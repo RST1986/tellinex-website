@@ -1,42 +1,78 @@
+/*
+ * Tellinex public design tokens (TXS).
+ * Brand source: public/2.svg — navy #0B1F2A, teal #00C7B1, lime #A3E635 — on warm paper.
+ * Contrast (WCAG 2.2): ink on paper 15.4:1 · muted on paper 5.6:1 · teal-text on paper 6.0:1 ·
+ * ink on lime 11.2:1 · paper on ink 15.4:1. Teal #00C7B1 and lime are fills/graphics only on light surfaces.
+ */
 :root {
-  --tlx-bg: #040d14;
-  --tlx-bg-nav: rgba(4, 13, 20, 0.75);
-  --tlx-bg-elevated: rgba(4, 13, 20, 0.85);
-  --tlx-bg-overlay: rgba(4, 13, 20, 0.95);
-  --tlx-bg-dialog: rgba(4, 13, 20, 0.97);
+  /* Site palette */
+  --tlx-paper: #f7f4ec;
+  --tlx-paper-2: #efebe0;
+  --tlx-white: #ffffff;
+  --tlx-ink: #0b1f2a;
+  --tlx-ink-2: #2b3b44;
+  --tlx-ink-muted: #56636b;
+  --tlx-line: #e2ddd0;
+  --tlx-line-strong: #cfc8b7;
+  --tlx-teal: #00c7b1;
+  --tlx-teal-text: #00695e;
+  --tlx-teal-soft: #dff5f1;
+  --tlx-lime: #a3e635;
+  --tlx-lime-soft: #eef8d9;
+  --tlx-night: #0b1f2a;
+  --tlx-night-2: #12303f;
+  --tlx-night-text: #a9b4ba;
+  --tlx-danger: #b42318;
+  --tlx-danger-soft: #fdecea;
+  --tlx-focus: #00695e;
+  --tlx-radius-sm: 10px;
+  --tlx-radius: 16px;
+  --tlx-radius-lg: 24px;
+  --tlx-shadow-card: 0 1px 2px rgba(11, 31, 42, 0.04), 0 8px 24px rgba(11, 31, 42, 0.06);
+  --tlx-shadow-pop: 0 2px 4px rgba(11, 31, 42, 0.06), 0 18px 48px rgba(11, 31, 42, 0.14);
+  --tlx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --tlx-text: #ffffff;
-  --tlx-text-high: rgba(255, 255, 255, 0.85);
-  --tlx-text-emphasis-muted: rgba(255, 255, 255, 0.7);
-  --tlx-text-muted: rgba(255, 255, 255, 0.6);
-  --tlx-text-subtle: rgba(255, 255, 255, 0.55);
-  --tlx-text-soft: rgba(255, 255, 255, 0.5);
-  --tlx-text-caption: rgba(255, 255, 255, 0.45);
-  --tlx-text-faint: rgba(255, 255, 255, 0.4);
-  --tlx-text-low: rgba(255, 255, 255, 0.35);
-  --tlx-text-ghost: rgba(255, 255, 255, 0.2);
+  /* TXS contract tokens (consumed by Layout, AIChatWidget, NetworkBuildStatus, LegalNoticeLinks) */
+  --tlx-bg: #f7f4ec;
+  --tlx-bg-nav: rgba(247, 244, 236, 0.86);
+  --tlx-bg-elevated: #ffffff;
+  --tlx-bg-overlay: #f7f4ec;
+  --tlx-bg-dialog: #ffffff;
 
-  --tlx-primary: #00c7b1;
-  --tlx-primary-contrast: #040d14;
+  --tlx-text: #0b1f2a;
+  --tlx-text-high: #0b1f2a;
+  --tlx-text-emphasis-muted: #2b3b44;
+  --tlx-text-muted: #56636b;
+  --tlx-text-subtle: #56636b;
+  --tlx-text-soft: #56636b;
+  --tlx-text-caption: #56636b;
+  --tlx-text-faint: #56636b;
+  --tlx-text-low: #56636b;
+  --tlx-text-ghost: #56636b;
+
+  --tlx-primary: #00695e;
+  --tlx-primary-contrast: #0b1f2a;
   --tlx-accent: #a3e635;
 
-  --tlx-surface: rgba(0, 199, 177, 0.04);
-  --tlx-surface-message: rgba(0, 199, 177, 0.07);
-  --tlx-surface-2: rgba(0, 199, 177, 0.08);
-  --tlx-accent-surface: rgba(163, 230, 53, 0.12);
-  --tlx-input-surface: rgba(255, 255, 255, 0.04);
-  --tlx-border-soft: rgba(0, 199, 177, 0.1);
-  --tlx-border: rgba(0, 199, 177, 0.12);
-  --tlx-border-medium: rgba(0, 199, 177, 0.15);
-  --tlx-border-interactive: rgba(0, 199, 177, 0.2);
-  --tlx-border-strong: rgba(0, 199, 177, 0.25);
+  --tlx-surface: #ffffff;
+  --tlx-surface-message: #f7f4ec;
+  --tlx-surface-2: #eef8d9;
+  --tlx-accent-surface: #eef8d9;
+  --tlx-input-surface: #ffffff;
+  --tlx-border-soft: #e2ddd0;
+  --tlx-border: #e2ddd0;
+  --tlx-border-medium: #e2ddd0;
+  --tlx-border-interactive: #cfc8b7;
+  --tlx-border-strong: #cfc8b7;
 
-  --tlx-glow-primary-soft: rgba(0, 199, 177, 0.3);
-  --tlx-glow-primary: rgba(0, 199, 177, 0.35);
-  --tlx-glow-accent: rgba(163, 230, 53, 0.3);
-  --tlx-glow-accent-soft: rgba(163, 230, 53, 0.4);
-  --tlx-glow-accent-strong: rgba(163, 230, 53, 0.5);
+  /* Glows are retired in the paper theme; tokens remain for the TXS contract. */
+  --tlx-glow-primary-soft: rgba(0, 0, 0, 0);
+  --tlx-glow-primary: rgba(0, 0, 0, 0);
+  --tlx-glow-accent: rgba(0, 0, 0, 0);
+  --tlx-glow-accent-soft: rgba(0, 0, 0, 0);
+  --tlx-glow-accent-strong: rgba(0, 0, 0, 0);
 
+  /* Canvas tokens: SpaceBackground is no longer mounted; values kept for its contract. */
   --tlx-canvas-stream-primary: #00c7b1;
   --tlx-canvas-stream-accent: #a3e635;
   --tlx-canvas-stream-primary-light: #00e8cf;
@@ -59,6 +95,6 @@
   --tlx-canvas-wireframe: rgba(0, 199, 177, 0.3);
   --tlx-canvas-grid: rgba(0, 199, 177, 0.06);
 
-  --tlx-font-sans: "Nunito", sans-serif;
-  --tlx-font-display: "Poppins", sans-serif;
+  --tlx-font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tlx-font-display: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }

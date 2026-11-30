@@ -1,9 +1,6 @@
-import { useEffect } from "react";
-import { Link } from "react-router";
-import { gsap } from "gsap";
-import { Home, Building, Building2, Globe, ArrowRight, Check } from "lucide-react";
+import { Building, Building2, Check, Globe, Home } from "lucide-react";
 import LegalNoticeLinks from "../components/LegalNoticeLinks";
-import { useRevealSafe } from "../lib/useRevealSafe";
+import { ButtonLink, Container, PageHeader } from "../components/site/ui";
 import {
   NETWORK_DESIGN_PRINCIPLE,
   PRICING_CTA_ENTERPRISE,
@@ -11,17 +8,25 @@ import {
   PRICING_PUBLIC_WORDING,
 } from "../content/commercialFacts";
 
+/** Governance codes → words people read. The codes themselves never render. */
+const PRICE_LABEL: Record<typeof PRICING_PUBLIC_WORDING, string> = {
+  PRICING_TO_BE_CONFIRMED: "Pricing confirmed before launch",
+};
+const CTA_LABEL: Record<typeof PRICING_CTA_REGISTER | typeof PRICING_CTA_ENTERPRISE, string> = {
+  REGISTER_FOR_LAUNCH_UPDATES: "Get launch updates",
+  CONTACT_ENTERPRISE_TEAM: "Talk to our team",
+};
+
 const TIERS = [
   {
     icon: Home,
     name: "Residential fibre",
-    tagline: "Planned home connectivity",
-    color: "#00C7B1",
+    audience: "For homes",
+    summary: "Fibre to your home, designed around symmetrical, gigabit-class speeds.",
     features: [
-      "Gigabit-class symmetrical intent",
-      "Underground-first design principle",
-      "Installation and equipment details to be confirmed",
-      "No live retail service yet",
+      "Gigabit-class symmetrical design intent",
+      "Underground-first build",
+      "Installation and equipment details confirmed before launch",
     ],
     price: PRICING_PUBLIC_WORDING,
     cta: PRICING_CTA_REGISTER,
@@ -30,13 +35,12 @@ const TIERS = [
   {
     icon: Building,
     name: "Business fibre",
-    tagline: "Planned business connectivity",
-    color: "#A3E635",
+    audience: "For shops, offices and hotels",
+    summary: "Dedicated business connectivity, with service levels agreed before launch.",
     features: [
-      "Dedicated business connectivity — planned",
-      "SLA figures are not approved product commitments",
-      "Fault-response targets to be confirmed",
-      "No live business service yet",
+      "Dedicated business connectivity",
+      "Fault-response targets set before launch",
+      "Service levels are agreed in writing, not on this website",
     ],
     price: PRICING_PUBLIC_WORDING,
     cta: PRICING_CTA_REGISTER,
@@ -44,14 +48,13 @@ const TIERS = [
   },
   {
     icon: Building2,
-    name: "Enterprise solutions",
-    tagline: "Bespoke connectivity — by enquiry",
-    color: "#00C7B1",
+    name: "Enterprise",
+    audience: "For large organisations and government",
+    summary: "Bespoke connectivity designed around your sites and your redundancy needs.",
     features: [
-      "Dedicated circuits and dark fibre — planned products",
+      "Dedicated circuits and dark fibre",
       "Redundancy and integration designed per organisation",
-      "No published contractual SLA on this website",
-      "Contact the enterprise team",
+      "Contractual terms by agreement",
     ],
     price: PRICING_PUBLIC_WORDING,
     cta: PRICING_CTA_ENTERPRISE,
@@ -59,14 +62,13 @@ const TIERS = [
   },
   {
     icon: Globe,
-    name: "Wholesale and backhaul",
-    tagline: "Carrier-grade access — planned",
-    color: "#A3E635",
+    name: "Wholesale & backhaul",
+    audience: "For carriers and operators",
+    summary: "Transport and tower fibre on underground plant, with open access as the design intent.",
     features: [
-      "Wholesale transport and tower fibre — planned",
+      "Wholesale transport and tower fibre",
       "IRU and dark-fibre products to be confirmed",
-      "Open-access model is design intent",
-      "Not a live wholesale offer",
+      "Open-access model as design intent",
     ],
     price: PRICING_PUBLIC_WORDING,
     cta: PRICING_CTA_ENTERPRISE,
@@ -75,91 +77,56 @@ const TIERS = [
 ];
 
 export default function Services() {
-  useRevealSafe(".reveal-safe");
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".svc-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" });
-      gsap.fromTo(".svc-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.12, ease: "power3.out", delay: 0.2 });
-    });
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <div className="px-4 sm:px-6 py-20 max-w-6xl mx-auto">
-      <div className="text-center mb-16 svc-title reveal-safe">
-        <h1 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: "clamp(2rem, 5vw, 3.2rem)", color: "#fff", marginBottom: "12px" }}>
-          Planned services
-        </h1>
-        <div style={{ height: "3px", width: "5rem", background: "linear-gradient(90deg, #00C7B1, #A3E635)", borderRadius: "2px", margin: "0 auto 16px" }} />
-        <p style={{ fontFamily: '"Nunito", sans-serif', fontSize: "1.05rem", color: "rgba(255,255,255,0.5)", maxWidth: "640px", margin: "0 auto" }}>
-          {NETWORK_DESIGN_PRINCIPLE.value} Plans are not live services. Draft prices are not contractual offers.
-        </p>
-      </div>
+    <>
+      <PageHeader
+        eyebrow="Planned services"
+        title="What we plan to offer."
+        lead={`${NETWORK_DESIGN_PRINCIPLE.value} None of these services is live yet, and no price on this page is an offer.`}
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {TIERS.map((tier) => (
-          <div
-            key={tier.name}
-            className="svc-card reveal-safe relative"
-            style={{
-              background: "rgba(0,199,177,0.03)",
-              border: `1px solid ${tier.color}25`,
-              borderRadius: "10px",
-              padding: "32px",
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <tier.icon size={28} style={{ color: tier.color }} />
-              <div>
-                <h2 style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 600, fontSize: "1.2rem", color: "#fff" }}>{tier.name}</h2>
-                <p style={{ fontFamily: '"Nunito", sans-serif', fontSize: "0.78rem", color: tier.color }}>{tier.tagline}</p>
+      <Container className="py-16 md:py-20">
+        <div className="grid gap-5 md:grid-cols-2">
+          {TIERS.map((tier) => (
+            <article
+              key={tier.name}
+              className="reveal-safe flex flex-col rounded-[var(--tlx-radius-lg)] bg-[var(--tlx-white)] p-7 shadow-[var(--tlx-shadow-card)] sm:p-9"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[var(--tlx-lime-soft)]">
+                  <tier.icon aria-hidden="true" size={24} strokeWidth={1.9} />
+                </span>
+                <span className="rounded-full bg-[var(--tlx-paper)] px-3 py-1 text-[0.8rem] font-bold text-[var(--tlx-ink-muted)] shadow-[inset_0_0_0_1px_var(--tlx-line)]">
+                  Planned
+                </span>
               </div>
-            </div>
+              <p className="mb-0 mt-6 text-[0.88rem] font-semibold text-[var(--tlx-teal-text)]">{tier.audience}</p>
+              <h2 className="mb-0 mt-1 text-[1.6rem] font-extrabold tracking-[-0.02em]">{tier.name}</h2>
+              <p className="mb-0 mt-3 text-[1.02rem] leading-relaxed text-[var(--tlx-ink-2)]">{tier.summary}</p>
+              <ul className="mb-0 mt-6 flex-1 space-y-3 p-0">
+                {tier.features.map((feature) => (
+                  <li key={feature} className="flex list-none items-start gap-3 text-[0.98rem] leading-snug text-[var(--tlx-ink-2)]">
+                    <Check aria-hidden="true" size={18} strokeWidth={2.4} className="mt-0.5 shrink-0 text-[var(--tlx-teal-text)]" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-col gap-4 border-t border-[var(--tlx-line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="m-0 text-[0.95rem] font-bold text-[var(--tlx-ink)]">{PRICE_LABEL[tier.price]}</p>
+                <ButtonLink to={tier.href} variant={tier.href === "/register" ? "primary" : "dark"} arrow>
+                  {CTA_LABEL[tier.cta]}
+                </ButtonLink>
+              </div>
+            </article>
+          ))}
+        </div>
 
-            <div style={{ flex: 1, marginBottom: "20px" }}>
-              {tier.features.map((feature) => (
-                <div key={feature} className="flex items-start gap-2" style={{ marginBottom: "8px" }}>
-                  <Check size={14} style={{ color: tier.color, marginTop: "3px", flexShrink: 0 }} />
-                  <span style={{ fontFamily: '"Nunito", sans-serif', fontSize: "0.85rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.4 }}>{feature}</span>
-                </div>
-              ))}
-            </div>
-
-            <div style={{ borderTop: `1px solid ${tier.color}15`, paddingTop: "16px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
-              <span style={{ fontFamily: "monospace", fontWeight: 700, fontSize: "0.78rem", color: tier.color, letterSpacing: "0.06em" }}>{tier.price}</span>
-              <Link
-                to={tier.href}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  fontFamily: '"Poppins", sans-serif',
-                  fontWeight: 600,
-                  fontSize: "0.68rem",
-                  color: "#040d14",
-                  background: tier.color,
-                  padding: "8px 14px",
-                  borderRadius: "5px",
-                  textDecoration: "none",
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {tier.cta.replace(/_/g, " ")} <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <p className="text-center mt-16" style={{ fontFamily: '"Nunito", sans-serif', fontSize: "0.8rem", color: "rgba(255,255,255,0.4)" }}>
-        No price on this page is an offer. SLA language is target or draft only. Register for launch updates or contact the enterprise team.
-      </p>
-      <LegalNoticeLinks />
-    </div>
+        <p className="mx-auto mb-0 mt-12 max-w-[640px] text-center text-[0.95rem] leading-relaxed text-[var(--tlx-ink-muted)]">
+          No price on this page is an offer. Service levels are targets until they are agreed in a written contract.
+          Speeds describe the design intent for future products.
+        </p>
+        <LegalNoticeLinks />
+      </Container>
+    </>
   );
 }

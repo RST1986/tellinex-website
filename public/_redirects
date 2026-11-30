@@ -1,7 +1,5 @@
-# Cloudflare Pages SPA fallback — serve index.html for client-side routes.
-# Pages Functions (/api/*) are matched before this catch-all,
-# so this only affects non-function, non-asset routes.
+# Cloudflare Pages routing for tellinex.com.
+# Every public route is prerendered to dist/<route>.html (scripts/prerender.mjs), so no SPA
+# catch-all is needed: unknown paths get dist/404.html with a real 404 status.
+# Pages Functions (/api/*) are matched before static assets.
 # opus-diagnose is not a public route. PUBLIC_AUTO_HEAL_ENDPOINTS=0
-/privacy   /index.html   200
-/terms     /index.html   200
-/*    /index.html   200

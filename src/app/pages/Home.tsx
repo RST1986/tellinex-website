@@ -1,7 +1,8 @@
 import { Link } from "react-router";
-import { ArrowRight, CloudLightning, Plus, ShieldCheck } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import NetworkBuildStatus from "../components/NetworkBuildStatus";
 import UndergroundIllustration from "../components/site/UndergroundIllustration";
+import ScrollStory from "../components/site/ScrollStory";
 import { ButtonLink, Container, StatusLine } from "../components/site/ui";
 import { useRevealSafe } from "../lib/useRevealSafe";
 import { FAQ } from "../content/site";
@@ -93,41 +94,8 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ─── WHY UNDERGROUND ─── */}
-      <section aria-labelledby="underground-heading" className="bg-[var(--tlx-night)] py-20 text-[var(--tlx-paper)] md:py-28">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div>
-            <h2 id="underground-heading" className="m-0 text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
-              Cable on poles is exposed to every storm. We are putting ours under the road.
-            </h2>
-            <p className="mb-0 mt-6 max-w-[520px] text-[1.08rem] leading-relaxed text-[var(--tlx-night-text)]">
-              Our design principle is underground, micro-trenched fibre, intended to reduce storm exposure compared
-              with aerial plant. It is a design principle, not a guarantee against every storm, and not a claim that
-              the national network is already built.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-[var(--tlx-radius-lg)] bg-[var(--tlx-night-2)] p-7">
-              <CloudLightning aria-hidden="true" size={26} className="text-[var(--tlx-night-text)]" />
-              <h3 className="mb-0 mt-5 text-[1.15rem] font-bold">On poles</h3>
-              <ul className="mb-0 mt-3 space-y-2 pl-5 text-[0.98rem] leading-relaxed text-[var(--tlx-night-text)]">
-                <li>Exposed to wind and flying debris</li>
-                <li>Brought down by falling trees and poles</li>
-                <li>Hit by vehicles and tall loads</li>
-              </ul>
-            </div>
-            <div className="rounded-[var(--tlx-radius-lg)] bg-[var(--tlx-lime)] p-7 text-[var(--tlx-ink)]">
-              <ShieldCheck aria-hidden="true" size={26} />
-              <h3 className="mb-0 mt-5 text-[1.15rem] font-bold">Under the road</h3>
-              <ul className="mb-0 mt-3 space-y-2 pl-5 text-[0.98rem] leading-relaxed">
-                <li>Fibre runs in a protective duct</li>
-                <li>Out of the wind and off the poles</li>
-                <li>Narrow micro-trench, quick reinstatement</li>
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
+      {/* ─── WHY UNDERGROUND: the one authored motion moment ─── */}
+      <ScrollStory />
 
       {/* ─── BUILD STATUS ─── */}
       <section aria-labelledby="open-heading" className="py-20 md:py-28">

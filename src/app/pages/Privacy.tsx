@@ -119,12 +119,12 @@ export default function Privacy() {
         becoming aware of it, as the Act requires, and tell you where it affects you.
       </p>
 
-      <h2>10. Cookies</h2>
+      <h2>10. Cookies and visit statistics</h2>
       <p>
-        This website does not use analytics or advertising cookies. The Turnstile security check processes technical
-        signals from your browser (such as IP address and browser type) only to tell people from bots. Fonts are served
-        from this website, so reading a page does not send your details to a font provider. If we add analytics, we
-        will update this notice first.
+        This website uses no cookies for analytics or advertising. We count visits and page speed with Cloudflare Web
+        Analytics, which sets no cookies, does not use local storage and does not follow you across websites; we see
+        totals only. The Turnstile security check processes technical signals from your browser (such as IP address
+        and browser type) only to tell people from bots. Fonts are served from this website.
       </p>
 
       <h2>11. Your rights</h2>

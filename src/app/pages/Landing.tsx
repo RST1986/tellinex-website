@@ -25,14 +25,14 @@ export default function Landing() {
       <section className="relative overflow-hidden pb-16 pt-8 sm:pt-14 md:pb-24 lg:pt-16">
         <Container className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
-            <h1 className="m-0 max-w-[12ch] text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--tlx-ink)]">
+            <h1 className="m-0 max-w-[12ch] text-[clamp(2.35rem,7vw,5.25rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--tlx-ink)]">
               Fibre for Jamaica, <span className="text-[var(--tlx-teal-text)]">built under the road.</span>
             </h1>
-            <p className="mb-0 mt-6 max-w-[540px] text-[1.15rem] leading-[1.65] text-[var(--tlx-ink-2)] sm:text-[1.22rem]">
+            <p className="mb-0 mt-5 max-w-[540px] text-[1.04rem] leading-[1.6] text-[var(--tlx-ink-2)] sm:mt-6 sm:text-[1.22rem] sm:leading-[1.65]">
               Tellinex is designing an underground-first fibre network for homes, businesses and operators across
               Jamaica. Our full website opens when construction starts.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
               <ButtonLink to={`mailto:${COMPANY.publicEmail}`} arrow>
                 Talk to us
               </ButtonLink>
@@ -40,7 +40,7 @@ export default function Landing() {
                 Partners &amp; operators
               </ButtonLink>
             </div>
-            <div className="mt-10 max-w-[540px] border-t border-[var(--tlx-line)] pt-7">
+            <div className="mt-8 max-w-[540px] border-t border-[var(--tlx-line)] pt-6 sm:mt-10 sm:pt-7">
               <BuildTracker />
             </div>
             <div className="mt-6">

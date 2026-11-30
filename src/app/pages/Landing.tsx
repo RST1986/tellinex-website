@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import UndergroundIllustration from "../components/site/UndergroundIllustration";
 import StormStory from "../components/site/stories/StormStory";
-import ConstructionCountdown from "../components/site/ConstructionCountdown";
+import BuildTracker from "../components/site/BuildTracker";
 import { ButtonLink, Container, StatusLine } from "../components/site/ui";
 import { useRevealSafe } from "../lib/useRevealSafe";
 import { COMPANY, SYMMETRICAL_SPEED_INTENT } from "../content/commercialFacts";
@@ -40,8 +40,8 @@ export default function Landing() {
                 Partners &amp; operators
               </ButtonLink>
             </div>
-            <div className="mt-8 max-w-[540px]">
-              <ConstructionCountdown />
+            <div className="mt-10 max-w-[540px] border-t border-[var(--tlx-line)] pt-7">
+              <BuildTracker />
             </div>
             <div className="mt-6">
               <StatusLine>Pre-launch: no service, registrations or payments yet.</StatusLine>

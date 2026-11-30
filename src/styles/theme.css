@@ -270,6 +270,21 @@ textarea::placeholder { color: #646f69; opacity: 1; }
 }
 .fibre-flow { stroke-dasharray: 18 22; animation: tlx-flow 6s linear infinite; }
 
+/* Landing build tracker: light running through the duct, a live "now" station, rolling digits. */
+.tlx-pulse-light {
+  background: linear-gradient(90deg, transparent, rgba(163, 230, 53, 0.35) 35%, var(--tlx-lime) 75%, #f6ffe0 90%, transparent);
+  animation: tlx-pulse-run 2.4s linear infinite;
+}
+@keyframes tlx-pulse-run { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
+.tlx-node-now::after {
+  content: ""; position: absolute; inset: -6px;
+  border-radius: 15px; box-shadow: 0 0 0 2px var(--tlx-lime); opacity: 0; animation: tlx-ring 2.4s ease-out infinite;
+}
+@keyframes tlx-ring { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+.tlx-roll { animation: tlx-roll 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes tlx-roll { from { transform: translateY(55%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -18,6 +18,8 @@ for (const token of [
   "https://challenges.cloudflare.com",
   "https://egztpclpcnizcdtfugsv.supabase.co",
   "https://www.googletagmanager.com",
+  "https://static.cloudflareinsights.com",
+  "https://cloudflareinsights.com",
 ]) {
   if (!cspLine.includes(token)) fail(`CSP missing ${token}`);
 }

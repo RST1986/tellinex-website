@@ -312,6 +312,10 @@ textarea::placeholder { color: #646f69; opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
   .story.story-live { height: var(--story-length, 360vh); }
+  /* Phones: same story, less scrolling (iPhone Safari felt too long at full length). */
+  @media (max-width: 640px) {
+    .story.story-live { height: calc(var(--story-length, 360vh) * 0.66); }
+  }
   .story-live .story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .story-live .story-scene { position: absolute; inset: 0; height: 100%; }
   .story-live .story-captions { position: absolute; inset: 0; display: block; padding: 0; max-width: none; pointer-events: none; }

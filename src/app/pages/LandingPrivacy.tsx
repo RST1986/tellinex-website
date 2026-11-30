@@ -21,12 +21,20 @@ export default function LandingPrivacy() {
 
       <h2>What this website collects</h2>
       <p>
-        Nothing you type: there are no forms, accounts, chat or newsletter sign-ups on this page. We do not use
-        analytics or advertising cookies, and fonts are served from this website.
+        Nothing you type: there are no forms, accounts, chat or newsletter sign-ups on this page. We use no cookies
+        and no advertising, and fonts are served from this website.
       </p>
       <p>
         Like any website, our host Cloudflare, Inc. (United States) processes technical data when your browser requests
         a page, such as your IP address and browser type, to deliver the page and protect it from abuse.
+      </p>
+
+      <h2>Visit statistics</h2>
+      <p>
+        We use Cloudflare Web Analytics to count visits and measure how fast pages load (for example the page
+        visited, the referring website, the country, browser and device type). It sets no cookies, does not use your
+        browser's local storage and does not follow you across other websites. We see only totals, never a profile of
+        you.
       </p>
 
       <h2>If you email us</h2>

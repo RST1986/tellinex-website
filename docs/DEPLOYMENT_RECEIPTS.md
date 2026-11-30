@@ -11,6 +11,41 @@ RST1986/tellinex-website@<sha> -> attributable Cloudflare Pages deployment -> te
 
 ---
 
+## 2026-11-30 — `017b089` — IMPECCABLE PASS + SCROLL STORIES (PR #71)
+
+| | |
+|---|---|
+| Repository | `RST1986/tellinex-website` |
+| Branch | `main` |
+| Commit SHA | `017b08938e26e7d2a2b4e164541f7d539cf5d5eb` |
+| Pages project | `tellinex-website` |
+| Deployment alias | `https://089ab651.tellinex-website.pages.dev` |
+| Mechanism | `.github/workflows/deploy-production.yml`, run `46336831219` (push to `main`) |
+| Authorisation | explicit founder GO ("Merge it", 2026-11-30 01:45 UTC) |
+
+### Verification (2026-11-30, from outside Cloudflare)
+
+```
+/ /services /about /register /availability /status /contact /reviews /privacy /terms -> 200
+/nonexistent-xyz -> 404
+live assets: index-Przb1tUV.js · index-5AXqYMfl.css
+story-storm on /, story-network on /services, story-build on /about: present in prerendered HTML
+"New Kingston" in live / HTML: 0
+Website CI + UI Registry Boundary on 017b089: success
+```
+
+### Rollback
+
+Previous production source: `321ce9c` (PR #70, Turnstile). Roll back to its Pages
+deployment from the Cloudflare dashboard, or revert `017b089` on `main`.
+
+### Open after deploy
+
+- `/reviews` read path unchanged ("temporarily unavailable").
+- Visual and scroll behaviour on real devices not yet checked by a human on iOS Safari.
+
+---
+
 ## 2026-11-30 — `f66bcc0` — WEBSITE REDESIGN (PR #68)
 
 | | |

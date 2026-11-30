@@ -1,71 +1,62 @@
-# Tellinex Website — Deployment Guide
+# Tellinex Website — Setup and Deployment
 
-## Local Development
+## Local development
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm run dev          # http://localhost:5173 (client render)
+npm run build        # contract checks + client build + SSR build + prerender
+npm run release:check
 ```
 
-Opens at http://localhost:5173
+## How the build works
 
-## Deploy to Vercel
+`npm run build` runs the public-form and security-header contract checks, then:
 
-### Option A: Git (recommended)
-1. Push this project to a GitHub repo
-2. Go to vercel.com → Import Project → select the repo
-3. Framework: Vite
-4. Build command: `npm run build`
-5. Output directory: `dist`
-6. Deploy
+1. `vite build` — client bundle into `dist/`.
+2. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` — server render bundle.
+3. `node scripts/prerender.mjs` — renders every route in `src/app/content/site.ts` to
+   `dist/<route>.html` (home → `dist/index.html`) with its own title, description and canonical,
+   plus `dist/404.html`. `dist-ssr/` is deleted afterwards.
 
-### Option B: CLI
-```bash
-npm install -g vercel
-vercel
-```
+The browser hydrates the prerendered HTML (`src/main.tsx`). To add a page: add the route in
+`src/app/App.tsx` **and** its metadata in `ROUTES` (`src/app/content/site.ts`), and add it to
+`public/sitemap.xml`.
 
-## Custom Domain (tellinex.com)
+## Deployment (Cloudflare Pages)
 
-In Vercel dashboard → Settings → Domains → Add `tellinex.com`
+Production is `tellinex.com` / `www.tellinex.com` on the Cloudflare Pages project `tellinex-website`.
 
-Then in GoDaddy DNS:
-- A record: `@` → `76.76.21.21`
-- CNAME: `www` → `cname.vercel-dns.com`
+- **GitHub `main` is the only source.** `.github/workflows/deploy-production.yml` builds and deploys
+  on every push to `main` and records the commit SHA. Merging a PR into `main` is a production deploy
+  and needs a founder GO.
+- Repository secrets: `CLOUDFLARE_API_TOKEN`, `VITE_SUPABASE_ANON_KEY`.
+  Repository variables: `CLOUDFLARE_ACCOUNT_ID`, `VITE_PUBLIC_FORM_ENDPOINT`,
+  `VITE_TURNSTILE_SITE_KEY`, `VITE_SUPABASE_URL`.
+- Server-only Pages secrets (`ANTHROPIC_API_KEY`, `TURNSTILE_SECRET_KEY`,
+  `TURNSTILE_EXPECTED_HOSTNAMES`) are set on the Pages project, never in GitHub.
+- Routing: Cloudflare Pages serves `dist/services.html` at `/services`. There is deliberately no
+  SPA catch-all in `public/_redirects`, so unknown paths get `dist/404.html` with a 404 status.
+- Every production deploy gets a receipt in `docs/DEPLOYMENT_RECEIPTS.md`.
 
-## QR Code Routing
+Do not deploy by hand from a laptop (`wrangler pages deploy`), and do not introduce Netlify or
+Vercel deployment paths.
 
-The flyers have a QR code pointing to `tellinex.com`.
-The Register Interest form is at `/register`.
+## QR code routing
 
-To make the QR code land directly on the form, either:
-1. Update QR code to point to `tellinex.com/register`
-2. Or keep it at `tellinex.com` — the home page has CTAs to `/register`
+Flyers point at `tellinex.com`. The Register Interest form is at `/register`.
 
-## Pages
-
-| Route | Page |
-|---|---|
-| `/` | Home — hero, countdown, value props, stats |
-| `/services` | Services — 4 tiers (residential, business, enterprise, wholesale) |
-| `/about` | About — team, mission, values, timeline |
-| `/register` | Register Interest — demand validation form |
-| `/contact` | Contact — info cards + contact form |
-
-## Tech Stack
-
-- Vite + React + TypeScript
-- Tailwind CSS v4
-- GSAP animations (matching designer's original)
-- Poppins + Nunito fonts (Google Fonts)
-- SpaceBackground canvas (designer's fiber-optic animation)
-
-## Brand Assets in /public
+## Brand assets in /public
 
 | File | Usage |
 |---|---|
-| Logo.svg | Primary logo (white, for dark backgrounds) |
-| Favicon.svg | Browser tab icon |
-| 1.svg | Primary logo (white version) |
-| 2.svg | Primary logo (dark version, for light backgrounds) |
-| 4.svg | Monochrome logo |
+| `brand/tellinex-logo-ink.svg` | Logo on light backgrounds (cropped from `2.svg`) |
+| `brand/tellinex-logo-white.svg` | Logo on dark backgrounds (cropped from `Logo.svg`) |
+| `Favicon.svg` | Browser tab icon |
+| `1.svg`, `2.svg`, `4.svg`, `Logo.svg` | Original designer artwork |
+
+## Tech stack
+
+Vite + React 18 + TypeScript, React Router 7, Tailwind CSS v4 on the TXS tokens in
+`src/styles/tellinex-tokens.css`, self-hosted Manrope (`@fontsource-variable/manrope`, OFL-1.1),
+build-time prerender with `react-dom/server`.

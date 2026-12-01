@@ -1,0 +1,9 @@
+[
+  {
+    "package": "gsap",
+    "version": "3.14.2",
+    "license": "Standard 'no charge' license: https://gsap.com/standard-license",
+    "justification": "GSAP free tier permits use in non-commercial and standard commercial projects. Tellinex website is an internal marketing site, not a SaaS product reselling GSAP features. Reviewed 2026-12-01.",
+    "date": "2026-12-01"
+  }
+]
